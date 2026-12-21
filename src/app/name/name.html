@@ -1,20 +1,20 @@
-<div class="container-fluid">
-  <form>
-    <div class="form-group">
-      <label for="name">Enter your name</label>
-      <input
-        type="text"
-        class="form-control"
-        id="name"
-        name="name"
-        placeholder="Enter name"
-        [(ngModel)]="name"
-      />
-    </div>
-    <button type="submit" class="btn btn-primary mt-2" (click)="onSubmit()">Submit</button>
-  </form>
+<form (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="name" class="form-label fw-medium">Enter your name</label>
+    <input
+      type="text"
+      class="form-control"
+      id="name"
+      name="name"
+      placeholder="e.g. Aachal"
+      [(ngModel)]="name"
+    />
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
 
-  @if (submittedName) {
-    <h4 class="mt-3">Hello {{ submittedName }}</h4>
-  }
-</div>
+@if (submittedName) {
+  <div class="alert alert-primary mt-3 mb-0">
+    <h5 class="mb-0">Hello {{ submittedName }}</h5>
+  </div>
+}

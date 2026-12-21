@@ -19,23 +19,103 @@ The project, component, property, variable names etc. should be meaningful.
 Create the component both by command and manual way.
 Build and run the project trying both the commands as npm start and ng serve, ng serve -o
 You can apply the CSS of your choice and try to use SCSS file -->
-<h1>task 1</h1>
-<app-name></app-name>
 
-<h1>task 2</h1>
-<app-calculator></app-calculator>
+<div class="bg-light min-vh-100 py-4 py-md-5">
+  <div class="container">
+    <header class="text-center mb-4 mb-md-5">
+      <span class="badge rounded-pill text-bg-primary text-uppercase px-3 py-2">
+        Angular 22 Assignment
+      </span>
+      <h1 class="fw-bold mt-2 mb-1">Core Concepts Practice</h1>
+      <p class="text-muted mb-0">
+        Interpolation, Event Binding, Control Flow (&#64;if / &#64;switch), *ngFor &amp; Custom Pipe
+      </p>
+    </header>
 
-<h1>task 3</h1>
-<app-agecalculator></app-agecalculator>
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 1</span>
+            <h5 class="card-title mb-0">Greeting by Name</h5>
+          </div>
+          <div class="card-body">
+            <app-name></app-name>
+          </div>
+        </div>
+      </div>
 
-<h1>task 4</h1>
-<app-greetings></app-greetings>
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 2</span>
+            <h5 class="card-title mb-0">Simple Calculator</h5>
+          </div>
+          <div class="card-body">
+            <app-calculator></app-calculator>
+          </div>
+        </div>
+      </div>
 
-<h1>task 5</h1>
-<app-doy-of-week></app-doy-of-week>
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 3</span>
+            <h5 class="card-title mb-0">Voting Eligibility (&#64;if / &#64;else)</h5>
+          </div>
+          <div class="card-body">
+            <app-agecalculator></app-agecalculator>
+          </div>
+        </div>
+      </div>
 
-<h1>task 6</h1>
-<app-month-list></app-month-list>
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 4</span>
+            <h5 class="card-title mb-0">Time Greeting (&#64;if / &#64;else if / &#64;else)</h5>
+          </div>
+          <div class="card-body">
+            <app-greetings></app-greetings>
+          </div>
+        </div>
+      </div>
 
-<h1>task 7</h1>
-<app-meter-converter></app-meter-converter>
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 5</span>
+            <h5 class="card-title mb-0">Day of the Week (blur &amp; &#64;switch)</h5>
+          </div>
+          <div class="card-body">
+            <app-doy-of-week></app-doy-of-week>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 6</span>
+            <h5 class="card-title mb-0">List of Months (*ngFor)</h5>
+          </div>
+          <div class="card-body">
+            <app-month-list></app-month-list>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header bg-white d-flex align-items-center gap-2 py-3">
+            <span class="badge text-bg-primary">Task 7</span>
+            <h5 class="card-title mb-0">Meters to Centimeters (Custom Pipe)</h5>
+          </div>
+          <div class="card-body">
+            <app-meter-converter></app-meter-converter>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,7 +1,8 @@
-<div class="container-fluid">
-  <ul class="list-group">
-    <li class="list-group-item" *ngFor="let month of months; index as i">
-      {{ i + 1 }}. {{ month }}
-    </li>
-  </ul>
+<div class="row row-cols-2 row-cols-sm-3 g-2">
+  <div class="col" *ngFor="let month of months; index as i">
+    <div class="bg-light border rounded p-2 d-flex align-items-center gap-2">
+      <span class="badge rounded-pill text-bg-primary">{{ i + 1 }}</span>
+      <span class="fw-medium">{{ month }}</span>
+    </div>
+  </div>
 </div>
