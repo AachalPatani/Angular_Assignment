@@ -1,0 +1,30 @@
+<div class="container-fluid">
+  <form>
+    <div class="form-group">
+      <label for="hour">Enter hour (0–23)</label>
+      <input
+        type="number"
+        class="form-control"
+        id="hour"
+        name="hour"
+        min="0"
+        max="23"
+        placeholder="Enter hour"
+        [(ngModel)]="hour"
+      />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2" (click)="onSubmit()">Submit</button>
+  </form>
+
+  @if (submittedHour !== null) {
+    @if (submittedHour >= 1 && submittedHour <= 11) {
+      <h4 class="mt-3">Good Morning</h4>
+    } @else if (submittedHour >= 12 && submittedHour <= 16) {
+      <h4 class="mt-3">Good Afternoon</h4>
+    } @else if (submittedHour >= 17 && submittedHour <= 19) {
+      <h4 class="mt-3">Good Evening</h4>
+    } @else {
+      <h4 class="mt-3">Good Night</h4>
+    }
+  }
+</div>
