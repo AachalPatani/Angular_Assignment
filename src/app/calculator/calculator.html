@@ -31,13 +31,19 @@
     <button type="button" class="btn btn-outline-info" (click)="calc('div')">÷ Divide</button>
   </div>
 
-  @if (errorMsg !== null) {
-    <div class="alert alert-danger mt-3 mb-0">
-      <h5 class="mb-0">{{ errorMsg }}</h5>
-    </div>
-  } @else if (res !== null) {
-    <div class="alert alert-primary mt-3 mb-0">
-      <h5 class="mb-0">Answer: {{ res }}</h5>
+  @if (errorMsg || res !== null) {
+    <div
+      class="alert mt-3 mb-0"
+      [class.alert-danger]="!!errorMsg"
+      [class.alert-primary]="!errorMsg"
+    >
+      <h5 class="mb-0">
+        @if (errorMsg) {
+          {{ errorMsg }}
+        } @else {
+          Answer: {{ res }}
+        }
+      </h5>
     </div>
   }
 </form>

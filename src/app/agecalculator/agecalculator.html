@@ -15,10 +15,23 @@
 </form>
 
 @if (submittedAge !== null) {
-  @if (submittedAge >= 18) {
-      <h4 class="mt-3 eligible">Eligible for voting</h4>
-  } @else {
-      <h4 class="mt-3 not-eligible">Not Eligible for voting</h4>
-  }
+  <div
+    class="alert mt-3 mb-0"
+    [class.alert-success]="submittedAge >= 18"
+    [class.alert-danger]="submittedAge < 18"
+  >
+    <h5
+      class="mb-0"
+      [class.text-success]="submittedAge >= 18"
+      [class.fst-italic]="submittedAge >= 18"
+      [class.text-danger]="submittedAge < 18"
+      [class.fw-bold]="submittedAge < 18"
+    >
+      @if (submittedAge >= 18) {
+        Eligible for voting
+      } @else {
+        Not Eligible for voting
+      }
+    </h5>
+  </div>
 }
-

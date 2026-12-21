@@ -16,30 +16,22 @@
 </form>
 
 @if (selectedDay !== null) {
-  @switch (selectedDay) {
-    @case (1) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Sunday</h5></div>
-    }
-    @case (2) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Monday</h5></div>
-    }
-    @case (3) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Tuesday</h5></div>
-    }
-    @case (4) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Wednesday</h5></div>
-    }
-    @case (5) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Thursday</h5></div>
-    }
-    @case (6) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Friday</h5></div>
-    }
-    @case (7) {
-      <div class="alert alert-primary mt-3 mb-0"><h5 class="mb-0">Saturday</h5></div>
-    }
-    @default {
-      <div class="alert alert-danger mt-3 mb-0"><h5 class="mb-0">Invalid day number (enter 1–7)</h5></div>
-    }
-  }
+  <div
+    class="alert mt-3 mb-0"
+    [class.alert-primary]="isValidDay"
+    [class.alert-danger]="!isValidDay"
+  >
+    <h5 class="mb-0">
+      @switch (selectedDay) {
+        @case (1) { Sunday }
+        @case (2) { Monday }
+        @case (3) { Tuesday }
+        @case (4) { Wednesday }
+        @case (5) { Thursday }
+        @case (6) { Friday }
+        @case (7) { Saturday }
+        @default { Invalid day number (enter 1–7) }
+      }
+    </h5>
+  </div>
 }
