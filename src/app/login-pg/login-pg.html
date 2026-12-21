@@ -1,14 +1,48 @@
-<form>
+<form #loginForm="ngForm" >
   <!-- Email input -->
   <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="form2Example1">Email address</label>
-    <input type="email" id="form2Example1" class="form-control" />
+    <label class="form-label" for="Email">Email address</label>
+    <input
+      type="email"
+      id="Email"
+      name="email"
+      class="form-control"
+      [(ngModel)]="email"
+      #emailCtrl="ngModel"
+      required
+      email
+    />
+    @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
+      <div class="text-danger small mt-1">
+        @if (emailCtrl.errors?.['required']) {
+          <span>Email is required.</span>
+        }
+        @if (emailCtrl.errors?.['email']) {
+          <span>Please enter a valid email address.</span>
+        }
+      </div>
+    }
   </div>
 
   <!-- Password input -->
   <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="form2Example2">Password</label>
-    <input type="password" id="form2Example2" class="form-control" />
+    <label class="form-label" for="Password">Password</label>
+    <input
+      type="password"
+      id="Password"
+      name="password"
+      class="form-control"
+      [(ngModel)]="password"
+      #passwordCtrl="ngModel"
+      required
+    />
+    @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
+      <div class="text-danger small mt-1">
+        @if (passwordCtrl.errors?.['required']) {
+          <span>Password is required.</span>
+        }
+      </div>
+    }
   </div>
 
   <!-- 2 column grid layout for inline styling -->
@@ -28,4 +62,9 @@
   </div>
 
   <!-- Submit button -->
-  <button data-mdb-ripple-init type="button" class="btn btn-primary btn-block mb-4">Sign in</button>
+  <button data-mdb-ripple-init type="button" (click)="onSubmit(loginForm)" class="btn btn-primary btn-block mb-4">Sign in</button>
+
+  @if (loginSuccess) {
+    <div class="text-success">Login successful!</div>
+  }
+</form>

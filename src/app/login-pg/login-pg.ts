@@ -1,9 +1,26 @@
 import { Component } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-login-pg',
   styleUrl: './login-pg.scss',
   templateUrl: './login-pg.html',
 })
-export class LoginPg {}
+export class LoginPg {
+  email = '';
+  password = '';
+  submitted = false;
+  loginSuccess = false;
+
+  onSubmit(form: NgForm) {
+    this.submitted = true;
+
+    if (form.invalid) {
+      this.loginSuccess = false;
+      return;
+    }
+
+    this.loginSuccess = true;
+  }
+}
