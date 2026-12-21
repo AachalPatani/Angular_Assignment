@@ -1,0 +1,19 @@
+<div class="container-fluid">
+  <form>
+    <div class="form-group">
+      <label for="meters">Enter value in meters</label>
+      <input
+        type="number"
+        class="form-control"
+        id="meters"
+        name="meters"
+        placeholder="Enter meters"
+        [(ngModel)]="meters"
+      />
+    </div>
+  </form>
+
+  @if (meters !== null) {
+    <h4 class="mt-3">{{ meters }} m = {{ meters | metersToCm }} cm</h4>
+  }
+</div>
