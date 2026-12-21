@@ -2,15 +2,14 @@
   <div class="mb-1">
     <label for="day" class="form-label fw-medium">Enter day of the week (1–7)</label>
     <input
+      #dayInput
       type="number"
       class="form-control"
       id="day"
-      name="day"
       min="1"
       max="7"
       placeholder="e.g. 1 for Sunday"
-      [(ngModel)]="day"
-      (blur)="onBlur()"
+      (blur)="onBlur(dayInput.value)"
     />
     <small class="text-muted">Click outside the box (or press Tab) to see the day name.</small>
   </div>
