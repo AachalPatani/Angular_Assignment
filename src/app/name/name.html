@@ -1,9 +1,20 @@
 <div class="container-fluid">
-    <form>
+  <form>
     <div class="form-group">
-        <label for="name">Enter your name</label>
-        <input type="text" class="form-control" id="name" name="name" placeholder="Enter name" [(ngModel)]="name">
-        <small class="form-text text-muted">Hello {{name}}</small>
+      <label for="name">Enter your name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        name="name"
+        placeholder="Enter name"
+        [(ngModel)]="name"
+      />
     </div>
-    </form>
+    <button type="submit" class="btn btn-primary mt-2" (click)="onSubmit()">Submit</button>
+  </form>
+
+  @if (submittedName) {
+    <h4 class="mt-3">Hello {{ submittedName }}</h4>
+  }
 </div>

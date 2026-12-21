@@ -8,6 +8,10 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './name.html',
 })
 export class Name {
-  name:string="";
+  name:string = '';
+  submittedName :string = '';
 
+  onSubmit() {
+    this.submittedName = this.name.trim();
+  }
 }
