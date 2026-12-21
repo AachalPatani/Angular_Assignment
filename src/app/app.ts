@@ -3,9 +3,10 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Footer } from './footer/footer';
 import { Home } from './home/home';
+import { Contactus } from './contactus/contactus';
 
 @Component({
-  imports: [RouterOutlet,Header,Footer,Home],
+  imports: [RouterOutlet,Header,Footer,Home,Contactus],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
