@@ -18,15 +18,10 @@
                 placeholder="Enter your name"
                 [(ngModel)]="name"
                 #nameCtrl="ngModel"
-                [class.is-invalid]="nameCtrl.invalid && (nameCtrl.touched || submitted)"
                 required
               />
               @if (nameCtrl.invalid && (nameCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
-                  @if (nameCtrl.errors?.['required']) {
-                    <span>Name is required.</span>
-                  }
-                </div>
+                <div class="text-danger small mt-1">Name is required.</div>
               }
             </div>
 
@@ -41,17 +36,16 @@
                 placeholder="name@example.com"
                 [(ngModel)]="email"
                 #emailCtrl="ngModel"
-                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
                 required
                 email
               />
               @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
+                <div class="text-danger small mt-1">
                   @if (emailCtrl.errors?.['required']) {
-                    <span>Email is required.</span>
+                    <div>Email is required.</div>
                   }
                   @if (emailCtrl.errors?.['email']) {
-                    <span>Please enter a valid email address.</span>
+                    <div>Please enter a valid email address.</div>
                   }
                 </div>
               }
@@ -68,15 +62,10 @@
                 placeholder="Write your query here..."
                 [(ngModel)]="query"
                 #queryCtrl="ngModel"
-                [class.is-invalid]="queryCtrl.invalid && (queryCtrl.touched || submitted)"
                 required
               ></textarea>
               @if (queryCtrl.invalid && (queryCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
-                  @if (queryCtrl.errors?.['required']) {
-                    <span>Query is required.</span>
-                  }
-                </div>
+                <div class="text-danger small mt-1">Query is required.</div>
               }
             </div>
 

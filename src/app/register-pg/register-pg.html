@@ -19,14 +19,13 @@
                   placeholder="First name"
                   [(ngModel)]="firstName"
                   #firstNameCtrl="ngModel"
-                  [class.is-invalid]="firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)"
                   required
                   minlength="2"
                   maxlength="15"
                   pattern="^[A-Za-z]+$"
                 />
                 @if (firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)) {
-                  <div class="invalid-feedback d-block">
+                  <div class="text-danger small mt-1">
                     @if (firstNameCtrl.errors?.['required']) {
                       <div>First name is required.</div>
                     }
@@ -53,14 +52,13 @@
                   placeholder="Last name"
                   [(ngModel)]="lastName"
                   #lastNameCtrl="ngModel"
-                  [class.is-invalid]="lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)"
                   required
                   minlength="2"
                   maxlength="15"
                   pattern="^[A-Za-z]+$"
                 />
                 @if (lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)) {
-                  <div class="invalid-feedback d-block">
+                  <div class="text-danger small mt-1">
                     @if (lastNameCtrl.errors?.['required']) {
                       <div>Last name is required.</div>
                     }
@@ -89,12 +87,11 @@
                 placeholder="name@example.com"
                 [(ngModel)]="email"
                 #emailCtrl="ngModel"
-                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
                 required
                 email
               />
               @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
+                <div class="text-danger small mt-1">
                   @if (emailCtrl.errors?.['required']) {
                     <div>Email is required.</div>
                   }
@@ -116,12 +113,11 @@
                 placeholder="Minimum 6 characters"
                 [(ngModel)]="password"
                 #passwordCtrl="ngModel"
-                [class.is-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || submitted)"
                 required
                 minlength="6"
               />
               @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
+                <div class="text-danger small mt-1">
                   @if (passwordCtrl.errors?.['required']) {
                     <div>Password is required.</div>
                   }
@@ -143,23 +139,14 @@
                 placeholder="Re-enter your password"
                 [(ngModel)]="confirmPassword"
                 #confirmPasswordCtrl="ngModel"
-                [class.is-invalid]="
-                  (confirmPasswordCtrl.touched || submitted) &&
-                  (confirmPasswordCtrl.errors?.['required'] || passwordsMismatch)
-                "
                 required
               />
-              @if (
-                (confirmPasswordCtrl.touched || submitted) &&
-                (confirmPasswordCtrl.errors?.['required'] || passwordsMismatch)
-              ) {
-                <div class="invalid-feedback d-block">
-                  @if (confirmPasswordCtrl.errors?.['required']) {
-                    <div>Confirm password is required.</div>
-                  } @else if (passwordsMismatch) {
-                    <div>Passwords do not match.</div>
-                  }
-                </div>
+              @if (confirmPasswordCtrl.touched || submitted) {
+                @if (confirmPasswordCtrl.errors?.['required']) {
+                  <div class="text-danger small mt-1">Confirm password is required.</div>
+                } @else if (passwordsMismatch) {
+                  <div class="text-danger small mt-1">Passwords do not match.</div>
+                }
               }
             </div>
 

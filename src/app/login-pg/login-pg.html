@@ -18,17 +18,16 @@
                 placeholder="name@example.com"
                 [(ngModel)]="email"
                 #emailCtrl="ngModel"
-                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
                 required
                 email
               />
               @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
+                <div class="text-danger small mt-1">
                   @if (emailCtrl.errors?.['required']) {
-                    <span>Email is required.</span>
+                    <div>Email is required.</div>
                   }
                   @if (emailCtrl.errors?.['email']) {
-                    <span>Please enter a valid email address.</span>
+                    <div>Please enter a valid email address.</div>
                   }
                 </div>
               }
@@ -45,15 +44,10 @@
                 placeholder="Enter your password"
                 [(ngModel)]="password"
                 #passwordCtrl="ngModel"
-                [class.is-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || submitted)"
                 required
               />
               @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
-                <div class="invalid-feedback d-block">
-                  @if (passwordCtrl.errors?.['required']) {
-                    <span>Password is required.</span>
-                  }
-                </div>
+                <div class="text-danger small mt-1">Password is required.</div>
               }
             </div>
 
