@@ -1,103 +1,85 @@
-<div class="container my-4 my-md-5">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-8 col-lg-6">
-      <div class="card shadow-sm border-0">
-        <div class="card-body p-4 p-md-5">
-          <h2 class="fw-bold text-center mb-1">Contact Us</h2>
-          <p class="text-muted text-center mb-4">Have a question? Send us a message.</p>
+<div class="container">
 
-          <form #contactForm="ngForm" novalidate>
-            <!-- Name input -->
-            <div class="mb-3">
-              <label class="form-label fw-medium" for="contactName">Name</label>
-              <input
-                type="text"
-                id="contactName"
-                name="name"
-                class="form-control"
-                placeholder="Enter your name"
-                [(ngModel)]="name"
-                #nameCtrl="ngModel"
-                required
-              />
-              @if (nameCtrl.invalid && (nameCtrl.touched || submitted)) {
-                <div class="text-danger small mt-1">Name is required.</div>
-              }
-            </div>
+  <h2>Contact Us</h2>
 
-            <!-- Email input -->
-            <div class="mb-3">
-              <label class="form-label fw-medium" for="contactEmail">Email address</label>
-              <input
-                type="email"
-                id="contactEmail"
-                name="email"
-                class="form-control"
-                placeholder="name@example.com"
-                [(ngModel)]="email"
-                #emailCtrl="ngModel"
-                required
-                email
-              />
-              @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-                <div class="text-danger small mt-1">
-                  @if (emailCtrl.errors?.['required']) {
-                    <div>Email is required.</div>
-                  }
-                  @if (emailCtrl.errors?.['email']) {
-                    <div>Please enter a valid email address.</div>
-                  }
-                </div>
-              }
-            </div>
+  <form [formGroup]="contactForm"
+        (ngSubmit)="submitForm()">
 
-            <!-- Query input -->
-            <div class="mb-3">
-              <label class="form-label fw-medium" for="contactQuery">Query</label>
-              <textarea
-                class="form-control"
-                id="contactQuery"
-                name="query"
-                rows="4"
-                placeholder="Write your query here..."
-                [(ngModel)]="query"
-                #queryCtrl="ngModel"
-                required
-              ></textarea>
-              @if (queryCtrl.invalid && (queryCtrl.touched || submitted)) {
-                <div class="text-danger small mt-1">Query is required.</div>
-              }
-            </div>
+    <!-- Name -->
+    <div class="form-group">
+      <label>Name:</label>
 
-            <!-- Checkbox -->
-            <div class="form-check mb-4">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="contactConfirm"
-                name="isConfirmed"
-                [(ngModel)]="isConfirmed"
-              />
-              <label class="form-check-label" for="contactConfirm">Are you sure?</label>
-            </div>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Enter your name">
 
-            <!-- Submit button -->
-            <button
-              type="button"
-              (click)="onSubmit(contactForm)"
-              class="btn btn-primary w-100 py-2"
-            >
-              Send Message
-            </button>
+      <div class="error"
+        *ngIf="f.name.touched && f.name.errors">
 
-            @if (contactSuccess) {
-              <div class="alert alert-success mt-3 mb-0 text-center">
-                Thank you! Your query has been submitted.
-              </div>
-            }
-          </form>
-        </div>
+        <span *ngIf="f.name.errors['required']">
+          Name is required.
+        </span>
+
+        <span *ngIf="f.name.errors['minlength']">
+          Name must contain at least 3 characters.
+        </span>
+
       </div>
     </div>
-  </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email:</label>
+
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email">
+
+      <div class="error"
+        *ngIf="f.email.touched && f.email.errors">
+
+        <span *ngIf="f.email.errors['required']">
+          Email is required.
+        </span>
+
+        <span *ngIf="f.email.errors['email']">
+          Please enter a valid email address.
+        </span>
+
+      </div>
+    </div>
+
+    <!-- Query -->
+    <div class="form-group">
+      <label>Query:</label>
+
+      <textarea
+        formControlName="query"
+        placeholder="Enter your query">
+      </textarea>
+
+      <div class="error"
+        *ngIf="f.query.touched && f.query.errors">
+
+        <span *ngIf="f.query.errors['required']">
+          Query is required.
+        </span>
+
+        <span *ngIf="f.query.errors['minlength']">
+          Query must contain at least 10 characters.
+        </span>
+
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit"
+            [disabled]="contactForm.invalid">
+      Submit
+    </button>
+
+  </form>
+
 </div>

@@ -1,28 +1,45 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
-  imports: [FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   selector: 'app-contactus',
   styleUrl: './contactus.scss',
   templateUrl: './contactus.html',
 })
 export class Contactus {
-  name = '';
-  email = '';
-  query = '';
-  isConfirmed = true;
-  submitted = false;
-  contactSuccess = false;
 
-  onSubmit(form: NgForm) {
-    this.submitted = true;
+   contactForm = new FormGroup({
 
-    if (form.invalid) {
-      this.contactSuccess = false;
-      return;
+    name: new FormControl('', [
+      Validators.required,
+      Validators.minLength(3)
+    ]),
+
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email
+    ]),
+
+    query: new FormControl('', [
+      Validators.required,
+      Validators.minLength(10)
+    ])
+
+  });
+
+  submitForm() {
+    if (this.contactForm.valid) {
+      console.log('Contact Form Data:', this.contactForm.value);
+      alert('Your query has been submitted successfully!');
+      this.contactForm.reset();
     }
+  }
 
-    this.contactSuccess = true;
+  // Easy access to form controls
+  get f() {
+    return this.contactForm.controls;
   }
 }
+

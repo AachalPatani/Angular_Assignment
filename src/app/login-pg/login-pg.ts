@@ -1,27 +1,43 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [ReactiveFormsModule, CommonModule],
   selector: 'app-login-pg',
   styleUrl: './login-pg.scss',
   templateUrl: './login-pg.html',
 })
 export class LoginPg {
-  email = '';
-  password = '';
-  submitted = false;
-  loginSuccess = false;
+  loginForm = new FormGroup({
 
-  onSubmit(form: NgForm) {
-    this.submitted = true;
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email
+    ]),
 
-    if (form.invalid) {
-      this.loginSuccess = false;
-      return;
-    }
+    password: new FormControl('', [
+      Validators.required
+    ])
 
-    this.loginSuccess = true;
+  });
+
+  // Shortcut to access form controls
+  get f() {
+    return this.loginForm.controls;
   }
+
+  submitForm() {
+
+    if (this.loginForm.valid) {
+
+      console.log('Login Details:', this.loginForm.value);
+
+      alert('Login Successful!');
+
+      this.loginForm.reset();
+
+    }
+}
 }
