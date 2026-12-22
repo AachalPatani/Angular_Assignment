@@ -10,6 +10,10 @@ Register Page. The page should display HTML form containing following fields: Fi
 Validation to implement: All fields are required, email must be valid, Minimum 2 letters and maximum 15 letters must exist in first name and last name, password and confirm password must match, password must be minimum 6 letters long -->
 
 
+<div class="d-flex flex-column min-vh-100">
   <app-header></app-header>
+  <main class="flex-grow-1">
     <router-outlet></router-outlet>
+  </main>
   <app-footer></app-footer>
+</div>
