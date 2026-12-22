@@ -5,9 +5,10 @@ import { Footer } from './footer/footer';
 import { Home } from './home/home';
 import { Contactus } from './contactus/contactus';
 import { LoginPg } from './login-pg/login-pg';
+import { RegisterPg } from './register-pg/register-pg';
 
 @Component({
-  imports: [RouterOutlet,Header,Footer,Home,Contactus,LoginPg],
+  imports: [RouterOutlet, Header, Footer, Home, Contactus, LoginPg, RegisterPg],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
