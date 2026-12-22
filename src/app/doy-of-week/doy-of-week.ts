@@ -10,7 +10,7 @@ import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 export class DoyOfWeek {
   selectedDay: number | null = null;
 
-  get isValidDay(): boolean {
+  isValidDay(): boolean {
     return (
       this.selectedDay !== null &&
       Number.isInteger(this.selectedDay) &&

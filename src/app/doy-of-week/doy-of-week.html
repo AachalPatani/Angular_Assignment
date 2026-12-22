@@ -18,8 +18,8 @@
 @if (selectedDay !== null) {
   <div
     class="alert mt-3 mb-0"
-    [class.alert-primary]="isValidDay"
-    [class.alert-danger]="!isValidDay"
+    [class.alert-primary]="isValidDay()"
+    [class.alert-danger]="!isValidDay()"
   >
     <h5 class="mb-0" [ngSwitch]="selectedDay">
       <span *ngSwitchCase="1">Sunday</span>
