@@ -1,22 +1,63 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" routerLink="/">Navbar</a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNav">
-    <ul class="navbar-nav">
-      <li class="nav-item">
-        <a class="nav-link" routerLinkActive="Active" routerLink="/" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLinkActive="Active" routerLink="/login">Login</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLinkActive="Active" routerLink="/register">Register</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLinkActive="Active" routerLink="/contactus">Contact Us</a>
-      </li>
-    </ul>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" routerLink="/">
+      <img src="logo.png" alt="Logo" height="28" class="rounded" />
+      <span>Assignment 2</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="isMenuCollapsed = !isMenuCollapsed"
+      [attr.aria-expanded]="!isMenuCollapsed"
+      aria-controls="navbarNav"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav" [ngbCollapse]="isMenuCollapsed">
+      <ul class="navbar-nav ms-auto gap-lg-1 mt-2 mt-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/"
+            routerLinkActive="active fw-semibold bg-white bg-opacity-25"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="isMenuCollapsed = true"
+          >
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/contactus"
+            routerLinkActive="active fw-semibold bg-white bg-opacity-25"
+            (click)="isMenuCollapsed = true"
+          >
+            Contact Us
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/login"
+            routerLinkActive="active fw-semibold bg-white bg-opacity-25"
+            (click)="isMenuCollapsed = true"
+          >
+            Login
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link px-3 rounded"
+            routerLink="/register"
+            routerLinkActive="active fw-semibold bg-white bg-opacity-25"
+            (click)="isMenuCollapsed = true"
+          >
+            Register
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </nav>

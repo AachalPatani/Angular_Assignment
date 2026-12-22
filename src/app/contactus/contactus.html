@@ -1,98 +1,114 @@
-<form #contactForm="ngForm" novalidate style="width: 26rem;">
-  <!-- Name input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="form4Example1">Name</label>
-    <input
-      type="text"
-      id="form4Example1"
-      name="name"
-      class="form-control"
-      [(ngModel)]="name"
-      #nameCtrl="ngModel"
-      required
-    />
-    @if (nameCtrl.invalid && (nameCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (nameCtrl.errors?.['required']) {
-          <span>Name is required.</span>
-        }
-      </div>
-    }
-  </div>
+<div class="container my-4 my-md-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold text-center mb-1">Contact Us</h2>
+          <p class="text-muted text-center mb-4">Have a question? Send us a message.</p>
 
-  <!-- Email input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="form4Example2">Email address</label>
-    <input
-      type="email"
-      id="form4Example2"
-      name="email"
-      class="form-control"
-      [(ngModel)]="email"
-      #emailCtrl="ngModel"
-      required
-      email
-    />
-    @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (emailCtrl.errors?.['required']) {
-          <span>Email is required.</span>
-        }
-        @if (emailCtrl.errors?.['email']) {
-          <span>Please enter a valid email address.</span>
-        }
-      </div>
-    }
-  </div>
+          <form #contactForm="ngForm" novalidate>
+            <!-- Name input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="contactName">Name</label>
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                class="form-control"
+                placeholder="Enter your name"
+                [(ngModel)]="name"
+                #nameCtrl="ngModel"
+                [class.is-invalid]="nameCtrl.invalid && (nameCtrl.touched || submitted)"
+                required
+              />
+              @if (nameCtrl.invalid && (nameCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (nameCtrl.errors?.['required']) {
+                    <span>Name is required.</span>
+                  }
+                </div>
+              }
+            </div>
 
-  <!-- Message input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="form4Example3">Query</label>
-    <textarea
-      class="form-control"
-      id="form4Example3"
-      name="query"
-      rows="4"
-      [(ngModel)]="query"
-      #queryCtrl="ngModel"
-      required
-    ></textarea>
-    @if (queryCtrl.invalid && (queryCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (queryCtrl.errors?.['required']) {
-          <span>Query is required.</span>
-        }
-      </div>
-    }
-  </div>
+            <!-- Email input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="contactEmail">Email address</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                [(ngModel)]="email"
+                #emailCtrl="ngModel"
+                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
+                required
+                email
+              />
+              @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (emailCtrl.errors?.['required']) {
+                    <span>Email is required.</span>
+                  }
+                  @if (emailCtrl.errors?.['email']) {
+                    <span>Please enter a valid email address.</span>
+                  }
+                </div>
+              }
+            </div>
 
-  <!-- Checkbox -->
-  <div class="d-flex justify-content-center mb-4">
-    <div class="form-check">
-      <input
-        class="form-check-input"
-        type="checkbox"
-        id="form4Example4"
-        name="isConfirmed"
-        [(ngModel)]="isConfirmed"
-      />
-      <label class="form-check-label" for="form4Example4">
-        Are you sure
-      </label>
+            <!-- Query input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="contactQuery">Query</label>
+              <textarea
+                class="form-control"
+                id="contactQuery"
+                name="query"
+                rows="4"
+                placeholder="Write your query here..."
+                [(ngModel)]="query"
+                #queryCtrl="ngModel"
+                [class.is-invalid]="queryCtrl.invalid && (queryCtrl.touched || submitted)"
+                required
+              ></textarea>
+              @if (queryCtrl.invalid && (queryCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (queryCtrl.errors?.['required']) {
+                    <span>Query is required.</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-check mb-4">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="contactConfirm"
+                name="isConfirmed"
+                [(ngModel)]="isConfirmed"
+              />
+              <label class="form-check-label" for="contactConfirm">Are you sure?</label>
+            </div>
+
+            <!-- Submit button -->
+            <button
+              type="button"
+              (click)="onSubmit(contactForm)"
+              class="btn btn-primary w-100 py-2"
+            >
+              Send Message
+            </button>
+
+            @if (contactSuccess) {
+              <div class="alert alert-success mt-3 mb-0 text-center">
+                Thank you! Your query has been submitted.
+              </div>
+            }
+          </form>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- Submit button -->
-  <button
-    data-mdb-ripple-init
-    type="button"
-    (click)="onSubmit(contactForm)"
-    class="btn btn-primary btn-block mb-4"
-  >
-    Send
-  </button>
-
-  @if (contactSuccess) {
-    <div class="text-success">Thank you! Your query has been submitted.</div>
-  }
-</form>
+</div>

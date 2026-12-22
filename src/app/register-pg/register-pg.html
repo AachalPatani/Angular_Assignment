@@ -1,169 +1,203 @@
-<form #registerForm="ngForm" novalidate>
-  <!-- 2 column grid layout with text inputs for the first and last names -->
-  <div class="row mb-4">
-    <div class="col">
-      <div data-mdb-input-init class="form-outline">
-        <label class="form-label" for="firstName">First name</label>
-        <input
-          type="text"
-          id="firstName"
-          name="firstName"
-          class="form-control"
-          [(ngModel)]="firstName"
-          #firstNameCtrl="ngModel"
-          required
-          minlength="2"
-          maxlength="15"
-          pattern="^[A-Za-z]+$"
-        />
-        @if (firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)) {
-          <div class="text-danger small mt-1">
-            @if (firstNameCtrl.errors?.['required']) {
-              <div>First name is required.</div>
+<div class="container my-4 my-md-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold text-center mb-1">Register</h2>
+          <p class="text-muted text-center mb-4">Create a new account</p>
+
+          <form #registerForm="ngForm" novalidate>
+            <!-- First and last names -->
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-medium" for="firstName">First name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  class="form-control"
+                  placeholder="First name"
+                  [(ngModel)]="firstName"
+                  #firstNameCtrl="ngModel"
+                  [class.is-invalid]="firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)"
+                  required
+                  minlength="2"
+                  maxlength="15"
+                  pattern="^[A-Za-z]+$"
+                />
+                @if (firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)) {
+                  <div class="invalid-feedback d-block">
+                    @if (firstNameCtrl.errors?.['required']) {
+                      <div>First name is required.</div>
+                    }
+                    @if (firstNameCtrl.errors?.['minlength']) {
+                      <div>First name must be at least 2 letters.</div>
+                    }
+                    @if (firstNameCtrl.errors?.['maxlength']) {
+                      <div>First name must be at most 15 letters.</div>
+                    }
+                    @if (firstNameCtrl.errors?.['pattern']) {
+                      <div>First name must contain only letters.</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label class="form-label fw-medium" for="lastName">Last name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  class="form-control"
+                  placeholder="Last name"
+                  [(ngModel)]="lastName"
+                  #lastNameCtrl="ngModel"
+                  [class.is-invalid]="lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)"
+                  required
+                  minlength="2"
+                  maxlength="15"
+                  pattern="^[A-Za-z]+$"
+                />
+                @if (lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)) {
+                  <div class="invalid-feedback d-block">
+                    @if (lastNameCtrl.errors?.['required']) {
+                      <div>Last name is required.</div>
+                    }
+                    @if (lastNameCtrl.errors?.['minlength']) {
+                      <div>Last name must be at least 2 letters.</div>
+                    }
+                    @if (lastNameCtrl.errors?.['maxlength']) {
+                      <div>Last name must be at most 15 letters.</div>
+                    }
+                    @if (lastNameCtrl.errors?.['pattern']) {
+                      <div>Last name must contain only letters.</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Email input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="registerEmail">Email address</label>
+              <input
+                type="email"
+                id="registerEmail"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                [(ngModel)]="email"
+                #emailCtrl="ngModel"
+                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
+                required
+                email
+              />
+              @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (emailCtrl.errors?.['required']) {
+                    <div>Email is required.</div>
+                  }
+                  @if (emailCtrl.errors?.['email']) {
+                    <div>Please enter a valid email address.</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Password input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="registerPassword">Password</label>
+              <input
+                type="password"
+                id="registerPassword"
+                name="password"
+                class="form-control"
+                placeholder="Minimum 6 characters"
+                [(ngModel)]="password"
+                #passwordCtrl="ngModel"
+                [class.is-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || submitted)"
+                required
+                minlength="6"
+              />
+              @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (passwordCtrl.errors?.['required']) {
+                    <div>Password is required.</div>
+                  }
+                  @if (passwordCtrl.errors?.['minlength']) {
+                    <div>Password must be at least 6 characters long.</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Confirm Password input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="confirmPassword">Confirm Password</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="form-control"
+                placeholder="Re-enter your password"
+                [(ngModel)]="confirmPassword"
+                #confirmPasswordCtrl="ngModel"
+                [class.is-invalid]="
+                  (confirmPasswordCtrl.touched || submitted) &&
+                  (confirmPasswordCtrl.errors?.['required'] || passwordsMismatch)
+                "
+                required
+              />
+              @if (
+                (confirmPasswordCtrl.touched || submitted) &&
+                (confirmPasswordCtrl.errors?.['required'] || passwordsMismatch)
+              ) {
+                <div class="invalid-feedback d-block">
+                  @if (confirmPasswordCtrl.errors?.['required']) {
+                    <div>Confirm password is required.</div>
+                  } @else if (passwordsMismatch) {
+                    <div>Passwords do not match.</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Newsletter checkbox -->
+            <div class="form-check mb-4">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="newsletter"
+                checked
+              />
+              <label class="form-check-label" for="newsletter">
+                Subscribe to our newsletter
+              </label>
+            </div>
+
+            <!-- Submit button -->
+            <button
+              type="button"
+              (click)="onSubmit(registerForm)"
+              class="btn btn-primary w-100 py-2"
+            >
+              Sign up
+            </button>
+
+            @if (registerSuccess) {
+              <div class="alert alert-success mt-3 mb-0 text-center">
+                Registration successful!
+              </div>
             }
-            @if (firstNameCtrl.errors?.['minlength']) {
-              <div>First name must be at least 2 letters.</div>
-            }
-            @if (firstNameCtrl.errors?.['maxlength']) {
-              <div>First name must be at most 15 letters.</div>
-            }
-            @if (firstNameCtrl.errors?.['pattern']) {
-              <div>First name must contain only letters.</div>
-            }
-          </div>
-        }
+          </form>
+
+          <p class="text-center text-muted small mt-4 mb-0">
+            Already have an account?
+            <a routerLink="/login" class="text-decoration-none fw-medium">Login</a>
+          </p>
+        </div>
       </div>
     </div>
-
-    <div class="col">
-      <div data-mdb-input-init class="form-outline">
-        <label class="form-label" for="lastName">Last name</label>
-        <input
-          type="text"
-          id="lastName"
-          name="lastName"
-          class="form-control"
-          [(ngModel)]="lastName"
-          #lastNameCtrl="ngModel"
-          required
-          minlength="2"
-          maxlength="15"
-          pattern="^[A-Za-z]+$"
-        />
-        @if (lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)) {
-          <div class="text-danger small mt-1">
-            @if (lastNameCtrl.errors?.['required']) {
-              <div>Last name is required.</div>
-            }
-            @if (lastNameCtrl.errors?.['minlength']) {
-              <div>Last name must be at least 2 letters.</div>
-            }
-            @if (lastNameCtrl.errors?.['maxlength']) {
-              <div>Last name must be at most 15 letters.</div>
-            }
-            @if (lastNameCtrl.errors?.['pattern']) {
-              <div>Last name must contain only letters.</div>
-            }
-          </div>
-        }
-      </div>
-    </div>
   </div>
-
-  <!-- Email input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="registerEmail">Email address</label>
-    <input
-      type="email"
-      id="registerEmail"
-      name="email"
-      class="form-control"
-      [(ngModel)]="email"
-      #emailCtrl="ngModel"
-      required
-      email
-    />
-    @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (emailCtrl.errors?.['required']) {
-          <div>Email is required.</div>
-        }
-        @if (emailCtrl.errors?.['email']) {
-          <div>Please enter a valid email address.</div>
-        }
-      </div>
-    }
-  </div>
-
-  <!-- Password input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="registerPassword">Password</label>
-    <input
-      type="password"
-      id="registerPassword"
-      name="password"
-      class="form-control"
-      [(ngModel)]="password"
-      #passwordCtrl="ngModel"
-      required
-      minlength="6"
-    />
-    @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (passwordCtrl.errors?.['required']) {
-          <div>Password is required.</div>
-        }
-        @if (passwordCtrl.errors?.['minlength']) {
-          <div>Password must be at least 6 characters long.</div>
-        }
-      </div>
-    }
-  </div>
-
-  <!-- Confirm Password input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="confirmPassword">Confirm Password</label>
-    <input
-      type="password"
-      id="confirmPassword"
-      name="confirmPassword"
-      class="form-control"
-      [(ngModel)]="confirmPassword"
-      #confirmPasswordCtrl="ngModel"
-      required
-    />
-    @if ((confirmPasswordCtrl.touched || submitted) && (confirmPasswordCtrl.errors?.['required'] || passwordsMismatch)) {
-      <div class="text-danger small mt-1">
-        @if (confirmPasswordCtrl.errors?.['required']) {
-          <div>Confirm password is required.</div>
-        } @else if (passwordsMismatch) {
-          <div>Passwords do not match.</div>
-        }
-      </div>
-    }
-  </div>
-
-  <!-- Checkbox -->
-  <div class="d-flex justify-content-center mb-4">
-    <div class="form-check">
-      <input class="form-check-input" type="checkbox" value="" id="form2Example33" checked />
-      <label class="form-check-label" for="form2Example33">
-        Subscribe to our newsletter
-      </label>
-    </div>
-  </div>
-
-  <!-- Submit button -->
-  <button
-    data-mdb-ripple-init
-    type="button"
-    (click)="onSubmit(registerForm)"
-    class="btn btn-primary btn-block mb-4"
-  >
-    Sign up
-  </button>
-
-  @if (registerSuccess) {
-    <div class="text-success">Registration successful!</div>
-  }
-</form>
+</div>

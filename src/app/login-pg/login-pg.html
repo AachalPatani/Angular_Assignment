@@ -1,70 +1,91 @@
-<form #loginForm="ngForm" >
-  <!-- Email input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="Email">Email address</label>
-    <input
-      type="email"
-      id="Email"
-      name="email"
-      class="form-control"
-      [(ngModel)]="email"
-      #emailCtrl="ngModel"
-      required
-      email
-    />
-    @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (emailCtrl.errors?.['required']) {
-          <span>Email is required.</span>
-        }
-        @if (emailCtrl.errors?.['email']) {
-          <span>Please enter a valid email address.</span>
-        }
-      </div>
-    }
-  </div>
+<div class="container my-4 my-md-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold text-center mb-1">Login</h2>
+          <p class="text-muted text-center mb-4">Sign in to your account</p>
 
-  <!-- Password input -->
-  <div data-mdb-input-init class="form-outline mb-4">
-    <label class="form-label" for="Password">Password</label>
-    <input
-      type="password"
-      id="Password"
-      name="password"
-      class="form-control"
-      [(ngModel)]="password"
-      #passwordCtrl="ngModel"
-      required
-    />
-    @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
-      <div class="text-danger small mt-1">
-        @if (passwordCtrl.errors?.['required']) {
-          <span>Password is required.</span>
-        }
-      </div>
-    }
-  </div>
+          <form #loginForm="ngForm" novalidate>
+            <!-- Email input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="loginEmail">Email address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                [(ngModel)]="email"
+                #emailCtrl="ngModel"
+                [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || submitted)"
+                required
+                email
+              />
+              @if (emailCtrl.invalid && (emailCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (emailCtrl.errors?.['required']) {
+                    <span>Email is required.</span>
+                  }
+                  @if (emailCtrl.errors?.['email']) {
+                    <span>Please enter a valid email address.</span>
+                  }
+                </div>
+              }
+            </div>
 
-  <!-- 2 column grid layout for inline styling -->
-  <div class="row mb-4">
-    <div class="col d-flex justify-content-center">
-      <!-- Checkbox -->
-      <div class="form-check">
-        <input class="form-check-input" type="checkbox" value="" id="form2Example34" checked />
-        <label class="form-check-label" for="form2Example34"> Remember me </label>
+            <!-- Password input -->
+            <div class="mb-3">
+              <label class="form-label fw-medium" for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                [(ngModel)]="password"
+                #passwordCtrl="ngModel"
+                [class.is-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || submitted)"
+                required
+              />
+              @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
+                <div class="invalid-feedback d-block">
+                  @if (passwordCtrl.errors?.['required']) {
+                    <span>Password is required.</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Remember me & Forgot password -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+                <label class="form-check-label" for="rememberMe">Remember me</label>
+              </div>
+              <a href="#!" class="small text-decoration-none">Forgot password?</a>
+            </div>
+
+            <!-- Submit button -->
+            <button
+              type="button"
+              (click)="onSubmit(loginForm)"
+              class="btn btn-primary w-100 py-2"
+            >
+              Sign in
+            </button>
+
+            @if (loginSuccess) {
+              <div class="alert alert-success mt-3 mb-0 text-center">Login successful!</div>
+            }
+          </form>
+
+          <p class="text-center text-muted small mt-4 mb-0">
+            Don't have an account?
+            <a routerLink="/register" class="text-decoration-none fw-medium">Register</a>
+          </p>
+        </div>
       </div>
     </div>
-
-    <div class="col">
-      <!-- Simple link -->
-      <a href="#!">Forgot password?</a>
-    </div>
   </div>
-
-  <!-- Submit button -->
-  <button data-mdb-ripple-init type="button" (click)="onSubmit(loginForm)" class="btn btn-primary btn-block mb-4">Sign in</button>
-
-  @if (loginSuccess) {
-    <div class="text-success">Login successful!</div>
-  }
-</form>
+</div>

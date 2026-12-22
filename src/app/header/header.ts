@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
-  imports: [RouterLink,RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, NgbCollapse],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  isMenuCollapsed = true;
+}
