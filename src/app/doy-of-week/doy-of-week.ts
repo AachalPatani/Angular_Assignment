@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
 @Component({
-  imports: [NgSwitch, NgSwitchDefault, NgSwitchCase],
+  imports: [],
   selector: 'app-doy-of-week',
   styleUrl: './doy-of-week.scss',
   templateUrl: './doy-of-week.html',

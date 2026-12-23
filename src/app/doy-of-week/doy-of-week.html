@@ -21,15 +21,17 @@
     [class.alert-primary]="isValidDay()"
     [class.alert-danger]="!isValidDay()"
   >
-    <h5 class="mb-0" [ngSwitch]="selectedDay">
-      <span *ngSwitchCase="1">Sunday</span>
-      <span *ngSwitchCase="2">Monday</span>
-      <span *ngSwitchCase="3">Tuesday</span>
-      <span *ngSwitchCase="4">Wednesday</span>
-      <span *ngSwitchCase="5">Thursday</span>
-      <span *ngSwitchCase="6">Friday</span>
-      <span *ngSwitchCase="7">Saturday</span>
-      <span *ngSwitchDefault>Invalid day number (enter 1–7)</span>
+    <h5 class="mb-0">
+      @switch (selectedDay) {
+        @case (1) { Sunday }
+        @case (2) { Monday }
+        @case (3) { Tuesday }
+        @case (4) { Wednesday }
+        @case (5) { Thursday }
+        @case (6) { Friday }
+        @case (7) { Saturday }
+        @default { Invalid day number (enter 1–7) }
+      }
     </h5>
   </div>
 }
