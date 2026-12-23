@@ -1,59 +1,78 @@
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, FormsModule } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { Title } from '@angular/platform-browser';
 import { ToastrService } from 'ngx-toastr';
 
+function passwordMatch(form: AbstractControl) {
+  const password = form.get('password')?.value;
+  const confirmPassword = form.get('confirmPassword')?.value;
+
+  if (!password || !confirmPassword) {
+    return null;
+  }
+
+  return password === confirmPassword ? null : { passwordMismatch: true };
+}
+
 @Component({
-  imports: [FormsModule,FormControl,ToastrService ],
+  imports: [ReactiveFormsModule],
   selector: 'app-add-user',
   styleUrl: './add-user.scss',
   templateUrl: './add-user.html',
 })
-export class AddUser {
- fname:string|null=null;
- lname:string|null=null;
- email:string|null=null;
-  pass:any|null=null;
-  cpass:any|null=null;
-  validform:boolean=true;
-
- registrationForm = new FormGroup({
-
-    fname: new FormControl('', [Validators.required,Validators.minLength(2),Validators.maxLength(15)]);
-    lname:new FormControl('', [Validators.required,Validators.minLength(2),Validators.maxLength(15)]);
-    email:new FormControl('', [Validators.required, Validators.email]);
-    pass:new FormControl('', [Validators.required, Validators.minLength(6),Validators.maxLength(16)]);
-    cpass:new FormControl('', [Validators.required, Validators.minLength(6), Validators.maxLength(16)]);
-  },
-validate:passmatch;
- );
-
-//pass matching
-passmatch(){
-if(pass!=cpass){
-this.validform=false;
-}
-}
-
-submitForm() {
-
-  if (this.registrationForm.invalid) {
-
-    this.toastr.error(
-      'Please enter valid details',
-      'Validation Error'
-    );
-
-    this.registrationForm.markAllAsTouched();
-
-    return;
-  }
-
-  this.toastr.success(
-    'Registration successful!',
-    'Success'
+export class AddUser implements OnInit {
+  userForm = new FormGroup(
+    {
+      firstName: new FormControl('', [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(15),
+        Validators.pattern(/^[A-Za-z]+$/),
+      ]),
+      lastName: new FormControl('', [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(15),
+        Validators.pattern(/^[A-Za-z]+$/),
+      ]),
+      email: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(16),
+      ]),
+      confirmPassword: new FormControl('', [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(16),
+      ]),
+    },
+    { validators: passwordMatch }
   );
 
-  console.log(this.registrationForm.value);
-}
+  constructor(
+    private toastr: ToastrService,
+    private titleService: Title
+  ) {}
 
+  ngOnInit(): void {
+    this.titleService.setTitle('Add User');
+  }
+
+  submitForm(): void {
+    if (this.userForm.invalid) {
+      this.userForm.markAllAsTouched();
+      this.toastr.error('Please enter valid details', 'Validation Error');
+      return;
+    }
+
+    this.toastr.success('Registration successful!', 'Success');
+    console.log(this.userForm.value);
+  }
 }

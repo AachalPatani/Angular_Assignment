@@ -1,45 +1,89 @@
-<form  [formGroup]="registrationForm"
-      (ngSubmit)="submitForm()"> novalidate>
+<h2>Add User</h2>
 
-    Enter First name<input type="text" name="fname" ngModel="fname">
-    <div *ngIf="
-        registrationForm.get('fname')?.touched &&
-        registrationForm.get('fname')?.errors?.['required']
-        ">
-        First name is required.
-    </div>
+<form [formGroup]="userForm" (ngSubmit)="submitForm()" novalidate>
+  <div>
+    <label for="firstName">First Name</label>
+    <input id="firstName" type="text" formControlName="firstName" />
+    @if (userForm.controls.firstName.touched && userForm.controls.firstName.errors) {
+      <div>
+        @if (userForm.controls.firstName.errors['required']) {
+          First name is required.
+        } @else if (userForm.controls.firstName.errors['pattern']) {
+          First name must contain only letters.
+        } @else if (userForm.controls.firstName.errors['minlength']) {
+          First name must be at least 2 letters long.
+        } @else if (userForm.controls.firstName.errors['maxlength']) {
+          First name cannot be more than 15 letters long.
+        }
+      </div>
+    }
+  </div>
 
-    Enter last name<input type="text" name="lname" ngModel="lname">
-     <div *ngIf="
-        registrationForm.get('lname')?.touched &&
-        registrationForm.get('lname')?.errors?.['required']
-        ">
-        Last name is required.
-    </div>
+  <div>
+    <label for="lastName">Last Name</label>
+    <input id="lastName" type="text" formControlName="lastName" />
+    @if (userForm.controls.lastName.touched && userForm.controls.lastName.errors) {
+      <div>
+        @if (userForm.controls.lastName.errors['required']) {
+          Last name is required.
+        } @else if (userForm.controls.lastName.errors['pattern']) {
+          Last name must contain only letters.
+        } @else if (userForm.controls.lastName.errors['minlength']) {
+          Last name must be at least 2 letters long.
+        } @else if (userForm.controls.lastName.errors['maxlength']) {
+          Last name cannot be more than 15 letters long.
+        }
+      </div>
+    }
+  </div>
 
-    Enter Email <input type="text" name="email" ngModel="email">
-     <div *ngIf="
-        registrationForm.get('email')?.touched &&
-        registrationForm.get('email')?.errors?.['required']
-        ">
-        Email is required.
-    </div>
+  <div>
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+    @if (userForm.controls.email.touched && userForm.controls.email.errors) {
+      <div>
+        @if (userForm.controls.email.errors['required']) {
+          Email is required.
+        } @else if (userForm.controls.email.errors['email']) {
+          Please enter a valid email address.
+        }
+      </div>
+    }
+  </div>
 
-    Enter password<input type="text" name="pass" ngModel="pass">
-     <div *ngIf="
-        registrationForm.get('pass')?.touched &&
-        registrationForm.get('pass')?.errors?.['required']
-        ">
-        Password is required.
-    </div>
+  <div>
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" />
+    @if (userForm.controls.password.touched && userForm.controls.password.errors) {
+      <div>
+        @if (userForm.controls.password.errors['required']) {
+          Password is required.
+        } @else if (userForm.controls.password.errors['minlength']) {
+          Password must be at least 6 characters long.
+        } @else if (userForm.controls.password.errors['maxlength']) {
+          Password cannot be more than 16 characters long.
+        }
+      </div>
+    }
+  </div>
 
-    confirm password<input type="text" name="cpass" ngModel="cpass">
-     <div *ngIf="
-        registrationForm.get('cpass')?.touched &&
-        registrationForm.get('cpass')?.errors?.['required']
-        ">
-        confirm password is required.
-    </div>
+  <div>
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+    @if (userForm.controls.confirmPassword.touched) {
+      @if (userForm.controls.confirmPassword.errors?.['required']) {
+        <div>Confirm password is required.</div>
+      } @else if (userForm.controls.confirmPassword.errors?.['minlength']) {
+        <div>Confirm password must be at least 6 characters long.</div>
+      } @else if (userForm.controls.confirmPassword.errors?.['maxlength']) {
+        <div>Confirm password cannot be more than 16 characters long.</div>
+      } @else if (userForm.errors?.['passwordMismatch']) {
+        <div>Password and confirm password must match.</div>
+      }
+    }
+  </div>
 
+  <div>
     <button type="submit">Submit</button>
+  </div>
 </form>

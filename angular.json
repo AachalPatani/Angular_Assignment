@@ -11,10 +11,7 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": ["scss",
-                      "node_modules/ngx-toastr/toastr.css",
-                      "src/styles.css"
-                    ]
+          "style": "scss"
          }
       },
       "root": "",
@@ -33,7 +30,10 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "node_modules/ngx-toastr/toastr.css",
+              "src/styles.scss"
+            ],
             "polyfills": ["@angular/localize/init"]
           },
           "configurations": {

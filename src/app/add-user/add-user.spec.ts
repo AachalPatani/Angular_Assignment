@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideToastr } from 'ngx-toastr';
 import { AddUser } from './add-user';
 
 describe('AddUser', () => {
@@ -8,6 +9,7 @@ describe('AddUser', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AddUser],
+      providers: [provideToastr()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AddUser);
