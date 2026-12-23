@@ -1,1 +1,30 @@
-<p>users works!</p>
+<button type="button" (click)="getdata()">Click to see data</button>
+
+@if (datas!null) {
+    <table>
+        <tr>
+            <th>id </th>
+            <th>name</th>
+            <th>username </th>
+            <th>email </th>
+            <th>address </th>
+            <th>phone </th>
+            <th>website </th>
+            <th>company </th>
+        </tr>
+    
+        @for(data for datas,track id)
+        {
+            <tr>
+                <td>{data.id}</td>
+                <td>{data.name}</td>
+                <td>{data.username}</td>
+                <td>{data.email}</td>
+                <td>{data.address}</td>
+                <td>{data.phone}</td>
+                <td>{data.website}</td>
+                <td>{data.company}</td>
+            </tr>
+        }
+    </table>
+}
