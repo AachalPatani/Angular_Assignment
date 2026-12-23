@@ -65,7 +65,7 @@ export class AddUser implements OnInit {
     this.titleService.setTitle('Add User');
   }
 
-  submitForm(): void {
+  submitForm(userdata:user) {
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       this.toastr.error('Please enter valid details', 'Validation Error');
@@ -74,5 +74,9 @@ export class AddUser implements OnInit {
 
     this.toastr.success('Registration successful!', 'Success');
     console.log(this.userForm.value);
+     
+    this.users. saveuser(userdata).subscribe((data:user)=>{
+      console.log(data);
+    })
   }
 }
