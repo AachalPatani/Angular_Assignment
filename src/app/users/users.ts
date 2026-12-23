@@ -14,7 +14,6 @@ export class Users {
 
   getdata() {
     this.userdata.getusersdata().subscribe((data: any) => {
-      console.log(data);
       this.datas = data;
     });
   }
