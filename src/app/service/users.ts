@@ -5,15 +5,15 @@ import { user } from '../interface/user';
 
 @Service()
 export class Users {
-    const url="http://localhost:3000/users";
-    constructor(private http:HttpClient){
-    }
-        getuserlist()
-        {
-            return this.http.get(url)
-        }
-    
-        saveuser(userdata):Observable<user>{
-            return this.http.post<user>(this.url,userdata);
-        }
+  url = 'http://localhost:3000/users';
+
+  constructor(private http: HttpClient) {}
+
+  getuserlist(): Observable<user[]> {
+    return this.http.get<user[]>(this.url);
+  }
+
+  saveuser(userdata: user): Observable<user> {
+    return this.http.post<user>(this.url, userdata);
+  }
 }

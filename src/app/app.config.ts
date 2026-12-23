@@ -13,7 +13,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient,
+    provideHttpClient(),
     importProvidersFrom(NgbModule),
     provideToastr({
       timeOut: 3000,

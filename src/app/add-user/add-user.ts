@@ -8,6 +8,8 @@ import {
 } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ToastrService } from 'ngx-toastr';
+import { user } from '../interface/user';
+import { Users } from '../service/users';
 
 function passwordMatch(form: AbstractControl) {
   const password = form.get('password')?.value;
@@ -26,7 +28,8 @@ function passwordMatch(form: AbstractControl) {
   styleUrl: './add-user.scss',
   templateUrl: './add-user.html',
 })
-export class AddUser implements OnInit {
+export class AddUser  {
+  data:user|null=null;
   userForm = new FormGroup(
     {
       firstName: new FormControl('', [
@@ -58,25 +61,45 @@ export class AddUser implements OnInit {
 
   constructor(
     private toastr: ToastrService,
-    private titleService: Title
+    private titleService: Title,
+    private users: Users
   ) {}
 
   ngOnInit(): void {
-    this.titleService.setTitle('Add User');
+    this.showall()
   }
 
-  submitForm(userdata:user) {
+  showall()
+  {
+    this.users.getuserlist().subscribe((data:user)=>{
+      this.data=data;
+    })
+  }
+
+  submitForm(): void {
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       this.toastr.error('Please enter valid details', 'Validation Error');
       return;
     }
 
-    this.toastr.success('Registration successful!', 'Success');
-    console.log(this.userForm.value);
-     
-    this.users. saveuser(userdata).subscribe((data:user)=>{
-      console.log(data);
-    })
+    const userdata: user = {
+      firstName: this.userForm.value.firstName ?? '',
+      lastName: this.userForm.value.lastName ?? '',
+      email: this.userForm.value.email ?? '',
+      password: this.userForm.value.password ?? '',
+      createdAt: new Date(),
+    };
+
+    this.users.saveuser(userdata).subscribe({
+      next: (data: user) => {
+        showall();
+        console.log(data);
+        this.toastr.success('Registration successful!', 'Success');
+      },
+      error: () => {
+        this.toastr.error('Failed to save user', 'Error');
+      },
+    });
   }
 }

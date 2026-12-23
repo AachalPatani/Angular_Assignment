@@ -87,3 +87,13 @@
     <button type="submit">Submit</button>
   </div>
 </form>
+
+<h1>user list</h1>
+@for(fiels as data,track index){
+  <Li>{{fiels.id}}</Li>
+  <Li>{{fiels.firstName}}</Li>
+  <Li>{{fiels.lastName}}</Li>
+  <Li>{{fiels.email}}</Li>
+  <Li>{{fiels.password}}</Li>
+  <Li>{{fiels.createdAt}}</Li>
+}
