@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Usersdata } from '../service/usersdata';
 
 @Component({
@@ -8,13 +8,14 @@ import { Usersdata } from '../service/usersdata';
   templateUrl: './users.html',
 })
 export class Users {
-  datas:any;
+  datas: any[] | null = null;
+
   constructor(private userdata: Usersdata) {}
 
   getdata() {
     this.userdata.getusersdata().subscribe((data: any) => {
       console.log(data);
-      this.datas=data;
+      this.datas = data;
     });
   }
 }

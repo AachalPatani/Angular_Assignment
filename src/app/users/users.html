@@ -1,30 +1,36 @@
-<button type="button" (click)="getdata()">Click to see data</button>
+<div class="container my-4">
+  <button type="button" class="btn btn-primary mb-3" (click)="getdata()">Click to see data</button>
 
-@if (datas!null) {
-    <table>
-        <tr>
-            <th>id </th>
-            <th>name</th>
-            <th>username </th>
-            <th>email </th>
-            <th>address </th>
-            <th>phone </th>
-            <th>website </th>
-            <th>company </th>
-        </tr>
-    
-        @for(data for datas,track id)
-        {
+  @if (datas) {
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped table-hover">
+        <thead class="table-primary">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Website</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (data of datas; track data.id) {
             <tr>
-                <td>{data.id}</td>
-                <td>{data.name}</td>
-                <td>{data.username}</td>
-                <td>{data.email}</td>
-                <td>{data.address}</td>
-                <td>{data.phone}</td>
-                <td>{data.website}</td>
-                <td>{data.company}</td>
+              <td>{{ data.id }}</td>
+              <td>{{ data.name }}</td>
+              <td>{{ data.username }}</td>
+              <td>{{ data.email }}</td>
+              <td>{{ data.address.city }}</td>
+              <td>{{ data.phone }}</td>
+              <td>{{ data.website }}</td>
+              <td>{{ data.company.name }}</td>
             </tr>
-        }
-    </table>
-}
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
