@@ -24,6 +24,25 @@ Make use of the title service to set page title.
 Add and Edit User functionality should be implemented using single component.
 Use single view file for Add and Edit User functionality.
 The project, component, property, variable names etc. should be meaningful.
-Display appropriate and meaningful error messages if the correct details are not entered in HTML forms. -->
+Display appropriate and meaningful error messages if the correct details are not entered in HTML forms.
+
+Implement following functionality:
+
+In Json, store details of user such as first name, last name, email, encrypted password, role (1: Admin, 2: User)
+Create Login page: User should be able to enter email and password.
+If the entered details matches with the existing admin user's details, display 'Manage users' page.
+The 'Manage Users' functionality should be same as stated in Assignment 4.
+If the entered details matches with the existing (non-admin) user's details, display 'My Profile' page.
+The Manage Users or My Profile Page URLs should not be accessible without login.
+If the non-admin user tries to access 'Manage Users' page, the user should be redirected to 'My Profile' page.
+My Profile: This page should allow user to change and save the personal details such as first name, last name, email and password. Validation to implement: 
+All fields are required, email must be valid.
+Minimum 2 letters and maximum 15 letters must exist in first name and last name.
+The email address should not repeat i.e New User should not be added if the email address exists in the Json.
+After successfully editing the user, display success message in toastr.
+NOTE:
+Make use of ngx-toastr package to display messages
+Use bootstrap package for the UI
+Make use of the title service to set page title-->
 
 <router-outlet></router-outlet>

@@ -9,7 +9,7 @@ import {
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { user } from '../interface/user';
+import { USER_ROLE, user } from '../interface/user';
 import { Users } from '../service/users';
 
 function passwordMatch(form: AbstractControl) {
@@ -149,6 +149,7 @@ export class AddUser implements OnInit {
             lastName,
             email,
             password,
+            role: USER_ROLE.USER,
             createdAt: new Date(),
           };
 
