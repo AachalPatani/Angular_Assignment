@@ -1,48 +1,78 @@
-<h1>user list</h1>
-<button type="button" routerLink="/add-user">Add user</button>
-
-<table>
-  <thead>
-    <tr>
-      <th>Sr. No.</th>
-      <th>firstName</th>
-      <th>lastName</th>
-      <th>email</th>
-      <th>password</th>
-      <th>createdAt</th>
-      <th>actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (item of paginatedUsers; track $index) {
-      <tr>
-        <td>{{ (page - 1) * pageSize + $index + 1 }}</td>
-        <td>{{ item.firstName }}</td>
-        <td>{{ item.lastName }}</td>
-        <td>{{ item.email }}</td>
-        <td>{{ item.password }}</td>
-        <td>{{ item.createdAt }}</td>
-        <td>
-          <button type="button" [routerLink]="['/edit-user', item.id]">edit</button>
-          <button type="button" (click)="deleteUser(item)">delete</button>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>
-
-<div>
-  <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">
-    Previous
-  </button>
-
-  @for (p of pageNumbers; track p) {
-    <button type="button" (click)="goToPage(p)" [disabled]="page === p">
-      {{ p }}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Manage Users</h2>
+    <button type="button" class="btn btn-success" routerLink="/add-user">
+      Add User
     </button>
-  }
+  </div>
 
-  <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">
-    Next
-  </button>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle bg-white">
+      <thead class="table-light">
+        <tr>
+          <th>Sr. No.</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th style="width: 160px">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of paginatedUsers; track $index) {
+          <tr>
+            <td>{{ (page - 1) * pageSize + $index + 1 }}</td>
+            <td>{{ item.firstName }}</td>
+            <td>{{ item.lastName }}</td>
+            <td>{{ item.email }}</td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm me-2"
+                [routerLink]="['/edit-user', item.id]"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="deleteUser(item)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-muted py-3">
+              No users found.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="d-flex justify-content-center mt-3">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="page === 1">
+        <button type="button" class="page-link" (click)="goToPage(page - 1)">
+          Previous
+        </button>
+      </li>
+
+      @for (p of pageNumbers; track p) {
+        <li class="page-item" [class.active]="page === p">
+          <button type="button" class="page-link" (click)="goToPage(p)">
+            {{ p }}
+          </button>
+        </li>
+      }
+
+      <li class="page-item" [class.disabled]="page === totalPages">
+        <button type="button" class="page-link" (click)="goToPage(page + 1)">
+          Next
+        </button>
+      </li>
+    </ul>
+  </nav>
 </div>
