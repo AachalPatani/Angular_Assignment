@@ -1,0 +1,130 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">My Profile</h4>
+          <div>
+            @if (isAdmin) {
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-sm me-2"
+                routerLink="/manage-users"
+              >
+                Manage Users
+              </button>
+            }
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              (click)="logout()"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+            <div class="mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input
+                id="firstName"
+                type="text"
+                class="form-control"
+                formControlName="firstName"
+              />
+              @if (profileForm.controls.firstName.touched && profileForm.controls.firstName.errors) {
+                <div class="text-danger small mt-1">
+                  @if (profileForm.controls.firstName.errors['required']) {
+                    First name is required.
+                  } @else if (profileForm.controls.firstName.errors['pattern']) {
+                    First name must contain only letters.
+                  } @else if (profileForm.controls.firstName.errors['minlength']) {
+                    First name must be at least 2 letters long.
+                  } @else if (profileForm.controls.firstName.errors['maxlength']) {
+                    First name cannot be more than 15 letters long.
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input
+                id="lastName"
+                type="text"
+                class="form-control"
+                formControlName="lastName"
+              />
+              @if (profileForm.controls.lastName.touched && profileForm.controls.lastName.errors) {
+                <div class="text-danger small mt-1">
+                  @if (profileForm.controls.lastName.errors['required']) {
+                    Last name is required.
+                  } @else if (profileForm.controls.lastName.errors['pattern']) {
+                    Last name must contain only letters.
+                  } @else if (profileForm.controls.lastName.errors['minlength']) {
+                    Last name must be at least 2 letters long.
+                  } @else if (profileForm.controls.lastName.errors['maxlength']) {
+                    Last name cannot be more than 15 letters long.
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+              />
+              @if (profileForm.controls.email.touched && profileForm.controls.email.errors) {
+                <div class="text-danger small mt-1">
+                  @if (profileForm.controls.email.errors['required']) {
+                    Email is required.
+                  } @else if (profileForm.controls.email.errors['email']) {
+                    Please enter a valid email address.
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                id="password"
+                type="password"
+                class="form-control"
+                formControlName="password"
+                placeholder="Enter new or current password"
+              />
+              <div class="form-text">
+                For security, saved passwords are encrypted and not shown.
+              </div>
+              @if (profileForm.controls.password.touched && profileForm.controls.password.errors) {
+                <div class="text-danger small mt-1">
+                  @if (profileForm.controls.password.errors['required']) {
+                    Password is required.
+                  } @else if (profileForm.controls.password.errors['minlength']) {
+                    Password must be at least 6 characters long.
+                  } @else if (profileForm.controls.password.errors['maxlength']) {
+                    Password cannot be more than 16 characters long.
+                  }
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="isSubmitting"
+            >
+              {{ isSubmitting ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
