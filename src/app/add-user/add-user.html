@@ -1,4 +1,4 @@
-<h2>Add User</h2>
+<h2>{{ isEditMode ? 'Edit User' : 'Add User' }}</h2>
 
 <form [formGroup]="userForm" (ngSubmit)="submitForm()" novalidate>
   <div>
@@ -51,39 +51,42 @@
     }
   </div>
 
-  <div>
-    <label for="password">Password</label>
-    <input id="password" type="password" formControlName="password" />
-    @if (userForm.controls.password.touched && userForm.controls.password.errors) {
-      <div>
-        @if (userForm.controls.password.errors['required']) {
-          Password is required.
-        } @else if (userForm.controls.password.errors['minlength']) {
-          Password must be at least 6 characters long.
-        } @else if (userForm.controls.password.errors['maxlength']) {
-          Password cannot be more than 16 characters long.
-        }
-      </div>
-    }
-  </div>
-
-  <div>
-    <label for="confirmPassword">Confirm Password</label>
-    <input id="confirmPassword" type="password" formControlName="confirmPassword" />
-    @if (userForm.controls.confirmPassword.touched) {
-      @if (userForm.controls.confirmPassword.errors?.['required']) {
-        <div>Confirm password is required.</div>
-      } @else if (userForm.controls.confirmPassword.errors?.['minlength']) {
-        <div>Confirm password must be at least 6 characters long.</div>
-      } @else if (userForm.controls.confirmPassword.errors?.['maxlength']) {
-        <div>Confirm password cannot be more than 16 characters long.</div>
-      } @else if (userForm.errors?.['passwordMismatch']) {
-        <div>Password and confirm password must match.</div>
+  @if (!isEditMode) {
+    <div>
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (userForm.controls.password.touched && userForm.controls.password.errors) {
+        <div>
+          @if (userForm.controls.password.errors['required']) {
+            Password is required.
+          } @else if (userForm.controls.password.errors['minlength']) {
+            Password must be at least 6 characters long.
+          } @else if (userForm.controls.password.errors['maxlength']) {
+            Password cannot be more than 16 characters long.
+          }
+        </div>
       }
-    }
-  </div>
+    </div>
+
+    <div>
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+      @if (userForm.controls.confirmPassword.touched) {
+        @if (userForm.controls.confirmPassword.errors?.['required']) {
+          <div>Confirm password is required.</div>
+        } @else if (userForm.controls.confirmPassword.errors?.['minlength']) {
+          <div>Confirm password must be at least 6 characters long.</div>
+        } @else if (userForm.controls.confirmPassword.errors?.['maxlength']) {
+          <div>Confirm password cannot be more than 16 characters long.</div>
+        } @else if (userForm.errors?.['passwordMismatch']) {
+          <div>Password and confirm password must match.</div>
+        }
+      }
+    </div>
+  }
 
   <div>
-    <button type="submit">Submit</button>
+    <button type="submit">{{ isEditMode ? 'Update' : 'Submit' }}</button>
+    <button type="button" routerLink="/">Cancel</button>
   </div>
 </form>

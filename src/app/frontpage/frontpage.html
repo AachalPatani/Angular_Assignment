@@ -23,7 +23,7 @@
         <td>{{ item.password }}</td>
         <td>{{ item.createdAt }}</td>
         <td>
-          <button type="button">edit</button>
+          <button type="button" [routerLink]="['/edit-user', item.id]">edit</button>
           <button type="button">delete</button>
         </td>
       </tr>

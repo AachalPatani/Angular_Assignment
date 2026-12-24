@@ -12,7 +12,15 @@ export class Users {
     return this.http.get<user[]>(this.url);
   }
 
+  getUserById(id: number): Observable<user> {
+    return this.http.get<user>(`${this.url}/${id}`);
+  }
+
   saveuser(userdata: user): Observable<user> {
     return this.http.post<user>(this.url, userdata);
+  }
+
+  updateUser(id: number, userdata: Partial<user>): Observable<user> {
+    return this.http.patch<user>(`${this.url}/${id}`, userdata);
   }
 }

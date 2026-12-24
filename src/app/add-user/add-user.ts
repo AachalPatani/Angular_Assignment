@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -7,7 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { user } from '../interface/user';
 import { Users } from '../service/users';
@@ -24,12 +24,15 @@ function passwordMatch(form: AbstractControl) {
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-add-user',
   styleUrl: './add-user.scss',
   templateUrl: './add-user.html',
 })
 export class AddUser implements OnInit {
+  userId: number | null = null;
+  isEditMode = false;
+
   userForm = new FormGroup(
     {
       firstName: new FormControl('', [
@@ -63,14 +66,46 @@ export class AddUser implements OnInit {
     private toastr: ToastrService,
     private titleService: Title,
     private users: Users,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    this.titleService.setTitle('Add User');
+    //Reads :id from the URL (null on /add-user, "4" on /edit-user/4).
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (id) {
+      this.isEditMode = true;
+      this.userId = Number(id);
+      this.titleService.setTitle('Edit User');
+
+      //clearValidators() removes the required/min/max rules on password & confirmPassword and removes passwordMatch from the form group.
+      this.userForm.controls.password.clearValidators();
+      this.userForm.controls.confirmPassword.clearValidators();
+      this.userForm.controls.password.updateValueAndValidity();
+      this.userForm.controls.confirmPassword.updateValueAndValidity();
+      this.userForm.clearValidators();
+      this.userForm.updateValueAndValidity();
+
+      this.users.getUserById(this.userId).subscribe({
+        next: (data: user) => {
+          this.userForm.patchValue({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+          });
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.toastr.error('Failed to load user details', 'Error');
+          this.router.navigate(['/']);
+        },
+      });
+    } else {
+      this.titleService.setTitle('Add User');
+    }
   }
-
-
 
   submitForm(): void {
     if (this.userForm.invalid) {
@@ -79,22 +114,57 @@ export class AddUser implements OnInit {
       return;
     }
 
-    const userdata: user = {
-      firstName: this.userForm.value.firstName ?? '',
-      lastName: this.userForm.value.lastName ?? '',
-      email: this.userForm.value.email ?? '',
-      password: this.userForm.value.password ?? '',
-      createdAt: new Date(),
-    };
+    const firstName = (this.userForm.value.firstName ?? '').trim();
+    const lastName = (this.userForm.value.lastName ?? '').trim();
+    const email = (this.userForm.value.email ?? '').trim();
+    const password = this.userForm.value.password ?? '';
 
-    this.users.saveuser(userdata).subscribe({
-      next: (data: user) => {
-        console.log(data);
-        this.toastr.success('User added successfully!', 'Success');
-        this.router.navigate(['/']);
+    this.users.getuserlist().subscribe({
+      next: (list: user[]) => {
+        for (let u of list) {
+          if (
+            u.email.toLowerCase() === email.toLowerCase() &&
+            u.id !== this.userId
+          ) {
+            this.toastr.error('Email already exists!', 'Duplicate Email');
+            return;
+          }
+        }
+
+        if (this.isEditMode && this.userId !== null) {
+          this.users
+            .updateUser(this.userId, { firstName, lastName, email })
+            .subscribe({
+              next: () => {
+                this.toastr.success('User updated successfully!', 'Success');
+                this.router.navigate(['/']);
+              },
+              error: () => {
+                this.toastr.error('Failed to update user', 'Error');
+              },
+            });
+        } else {
+          const userdata: user = {
+            firstName,
+            lastName,
+            email,
+            password,
+            createdAt: new Date(),
+          };
+
+          this.users.saveuser(userdata).subscribe({
+            next: () => {
+              this.toastr.success('User added successfully!', 'Success');
+              this.router.navigate(['/']);
+            },
+            error: () => {
+              this.toastr.error('Failed to save user', 'Error');
+            },
+          });
+        }
       },
       error: () => {
-        this.toastr.error('Failed to save user', 'Error');
+        this.toastr.error('Failed to check existing emails', 'Error');
       },
     });
   }
