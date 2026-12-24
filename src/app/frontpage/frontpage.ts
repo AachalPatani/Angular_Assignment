@@ -38,4 +38,29 @@ export class Frontpage implements OnInit {
       },
     });
   }
+
+  deleteUser(item: user): void {
+    if (item.id === undefined) {
+      return;
+    }
+
+    const confirmed = confirm(
+      `Are you sure you want to delete ${item.firstName} ${item.lastName}?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.users.deleteUser(item.id).subscribe({
+      next: () => {
+        this.toastr.success('User deleted successfully!', 'Success');
+        this.data = this.data.filter((u) => u.id !== item.id);
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.toastr.error('Failed to delete user', 'Error');
+      },
+    });
+  }
 }

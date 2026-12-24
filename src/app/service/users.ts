@@ -23,4 +23,8 @@ export class Users {
   updateUser(id: number, userdata: Partial<user>): Observable<user> {
     return this.http.patch<user>(`${this.url}/${id}`, userdata);
   }
+
+  deleteUser(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }
