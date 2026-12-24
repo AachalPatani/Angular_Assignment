@@ -14,9 +14,9 @@
     </tr>
   </thead>
   <tbody>
-    @for (item of data; track $index) {
+    @for (item of paginatedUsers; track $index) {
       <tr>
-        <td>{{ $index + 1 }}</td>
+        <td>{{ (page - 1) * pageSize + $index + 1 }}</td>
         <td>{{ item.firstName }}</td>
         <td>{{ item.lastName }}</td>
         <td>{{ item.email }}</td>
@@ -30,3 +30,19 @@
     }
   </tbody>
 </table>
+
+<div>
+  <button type="button" (click)="goToPage(page - 1)" [disabled]="page === 1">
+    Previous
+  </button>
+
+  @for (p of pageNumbers; track p) {
+    <button type="button" (click)="goToPage(p)" [disabled]="page === p">
+      {{ p }}
+    </button>
+  }
+
+  <button type="button" (click)="goToPage(page + 1)" [disabled]="page === totalPages">
+    Next
+  </button>
+</div>

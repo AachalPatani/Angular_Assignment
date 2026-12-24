@@ -13,6 +13,8 @@ import { Users } from '../service/users';
 })
 export class Frontpage implements OnInit {
   data: user[] = [];
+  page = 1;
+  pageSize = 5;
 
   constructor(
     private users: Users,
@@ -26,10 +28,33 @@ export class Frontpage implements OnInit {
     this.showall();
   }
 
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.data.length / this.pageSize));
+  }
+
+  get pageNumbers(): number[] {
+    const pages: number[] = [];
+    for (let i = 1; i <= this.totalPages; i++) {
+      pages.push(i);
+    }
+    return pages;
+  }
+
+  get paginatedUsers(): user[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.data.slice(start, start + this.pageSize);
+  }
+
+  goToPage(pageNumber: number): void {
+    if (pageNumber < 1 || pageNumber > this.totalPages) {
+      return;
+    }
+    this.page = pageNumber;
+  }
+
   showall(): void {
     this.users.getuserlist().subscribe({
       next: (data: user[]) => {
-        //for newest first user
         this.data = data.reverse();
         this.cdr.detectChanges();
       },
@@ -57,6 +82,9 @@ export class Frontpage implements OnInit {
       next: () => {
         this.toastr.success('User deleted successfully!', 'Success');
         this.data = this.data.filter((u) => u.id !== item.id);
+        if (this.page > this.totalPages) {
+          this.page = this.totalPages;
+        }
         this.cdr.detectChanges();
       },
       error: () => {
