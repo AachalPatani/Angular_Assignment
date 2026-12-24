@@ -1,47 +1,32 @@
 <h1>user list</h1>
 <button type="button" routerLink="/add-user">Add user</button>
+
 <table>
-    <thead>
-        <td>
-            id
-        </td>
-        <td> firstName</td>
-        <td>lastname</td>
-        <td>email</td>
-        <td>password</td>
-        <td>createdAt</td>
-        <td></td>
-        <td></td>
-    </thead>
-
-    @for (item of data; track $index) {
-
+  <thead>
     <tr>
-        <ul>
-            <td>
-                <li>{{ item.id }}</li>
-            </td>
-            <td>
-                <li>{{ item.firstName }}</li>
-            </td>
-            <td>
-                <li>{{ item.lastName }}</li>
-            </td>
-            <td>
-                <li>{{ item.email }}</li>
-            </td>
-            <td>
-                <li>{{ item.password }}</li>
-            </td>
-            <td>
-                <li>{{ item.createdAt }}</li>
-            </td>
-            <td>
-                <button type="button">edit</button>
-                <button type="button">delete</button>
-            </td>
-        </ul>
+      <th>Sr. No.</th>
+      <th>firstName</th>
+      <th>lastName</th>
+      <th>email</th>
+      <th>password</th>
+      <th>createdAt</th>
+      <th>actions</th>
     </tr>
-
+  </thead>
+  <tbody>
+    @for (item of data; track $index) {
+      <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ item.firstName }}</td>
+        <td>{{ item.lastName }}</td>
+        <td>{{ item.email }}</td>
+        <td>{{ item.password }}</td>
+        <td>{{ item.createdAt }}</td>
+        <td>
+          <button type="button">edit</button>
+          <button type="button">delete</button>
+        </td>
+      </tr>
     }
+  </tbody>
 </table>

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { user } from '../interface/user';
 import { Users } from '../service/users';
@@ -29,7 +30,6 @@ function passwordMatch(form: AbstractControl) {
   templateUrl: './add-user.html',
 })
 export class AddUser implements OnInit {
-  data: user[] = [];
   userForm = new FormGroup(
     {
       firstName: new FormControl('', [
@@ -63,6 +63,7 @@ export class AddUser implements OnInit {
     private toastr: ToastrService,
     private titleService: Title,
     private users: Users,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -89,7 +90,8 @@ export class AddUser implements OnInit {
     this.users.saveuser(userdata).subscribe({
       next: (data: user) => {
         console.log(data);
-        this.toastr.success('Registration successful!', 'Success');
+        this.toastr.success('User added successfully!', 'Success');
+        this.router.navigate(['/']);
       },
       error: () => {
         this.toastr.error('Failed to save user', 'Error');
