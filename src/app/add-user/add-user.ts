@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -28,8 +28,8 @@ function passwordMatch(form: AbstractControl) {
   styleUrl: './add-user.scss',
   templateUrl: './add-user.html',
 })
-export class AddUser  {
-  data:user|null=null;
+export class AddUser implements OnInit {
+  data: user[] = [];
   userForm = new FormGroup(
     {
       firstName: new FormControl('', [
@@ -62,19 +62,14 @@ export class AddUser  {
   constructor(
     private toastr: ToastrService,
     private titleService: Title,
-    private users: Users
+    private users: Users,
   ) {}
 
   ngOnInit(): void {
-    this.showall()
+    this.titleService.setTitle('Add User');
   }
 
-  showall()
-  {
-    this.users.getuserlist().subscribe((data:user)=>{
-      this.data=data;
-    })
-  }
+
 
   submitForm(): void {
     if (this.userForm.invalid) {
@@ -93,7 +88,6 @@ export class AddUser  {
 
     this.users.saveuser(userdata).subscribe({
       next: (data: user) => {
-        showall();
         console.log(data);
         this.toastr.success('Registration successful!', 'Success');
       },

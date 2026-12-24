@@ -1,0 +1,46 @@
+<h1>user list</h1>
+<table>
+    <thead>
+        <td>
+            id
+        </td>
+        <td> firstName</td>
+        <td>lastname</td>
+        <td>email</td>
+        <td>password</td>
+        <td>createdAt</td>
+        <td></td>
+        <td></td>
+    </thead>
+
+    @for (item of data; track $index) {
+
+    <tr>
+        <ul>
+            <td>
+                <li>{{ item.id }}</li>
+            </td>
+            <td>
+                <li>{{ item.firstName }}</li>
+            </td>
+            <td>
+                <li>{{ item.lastName }}</li>
+            </td>
+            <td>
+                <li>{{ item.email }}</li>
+            </td>
+            <td>
+                <li>{{ item.password }}</li>
+            </td>
+            <td>
+                <li>{{ item.createdAt }}</li>
+            </td>
+            <td>
+                <button type="button">edit</button>
+                <button type="button">delete</button>
+            </td>
+        </ul>
+    </tr>
+
+    }
+</table>

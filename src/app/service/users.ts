@@ -1,13 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Service } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { user } from '../interface/user';
 
 @Service()
 export class Users {
   url = 'http://localhost:3000/users';
-
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
 
   getuserlist(): Observable<user[]> {
     return this.http.get<user[]>(this.url);
