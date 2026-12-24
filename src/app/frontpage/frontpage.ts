@@ -29,7 +29,8 @@ export class Frontpage implements OnInit {
   showall(): void {
     this.users.getuserlist().subscribe({
       next: (data: user[]) => {
-        this.data = data;
+        //for newest first user
+        this.data = data.reverse();
         this.cdr.detectChanges();
       },
       error: (err) => {
