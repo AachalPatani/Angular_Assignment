@@ -65,7 +65,7 @@ export class AddUser implements OnInit {
   constructor(
     private toastr: ToastrService,
     private titleService: Title,
-    private users: Users,
+    private usersService: Users,
     private router: Router,
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef
@@ -88,7 +88,7 @@ export class AddUser implements OnInit {
       this.userForm.clearValidators();
       this.userForm.updateValueAndValidity();
 
-      this.users.getUserById(this.userId).subscribe({
+      this.usersService.getUserById(this.userId).subscribe({
         next: (data: user) => {
           this.userForm.patchValue({
             firstName: data.firstName,
@@ -119,7 +119,7 @@ export class AddUser implements OnInit {
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
 
-    this.users.getuserlist().subscribe({
+    this.usersService.getuserlist().subscribe({
       next: (list: user[]) => {
         for (let u of list) {
           if (
@@ -132,7 +132,7 @@ export class AddUser implements OnInit {
         }
 
         if (this.isEditMode && this.userId !== null) {
-          this.users
+          this.usersService
             .updateUser(this.userId, { firstName, lastName, email })
             .subscribe({
               next: () => {
@@ -152,7 +152,7 @@ export class AddUser implements OnInit {
             createdAt: new Date(),
           };
 
-          this.users.saveuser(userdata).subscribe({
+          this.usersService.saveuser(userdata).subscribe({
             next: () => {
               this.toastr.success('User added successfully!', 'Success');
               this.router.navigate(['/']);

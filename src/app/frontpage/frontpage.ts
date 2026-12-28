@@ -17,7 +17,7 @@ export class Frontpage implements OnInit {
   pageSize = 5;
 
   constructor(
-    private users: Users,
+    private usersService: Users,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService,
     private titleService: Title
@@ -27,6 +27,8 @@ export class Frontpage implements OnInit {
     this.titleService.setTitle('Manage Users');
     this.showall();
   }
+
+  //Getters (get ...) act like variables that automatically recalculate whenever data, page, or pageSize changes.
 
   get totalPages(): number {
     return Math.max(1, Math.ceil(this.data.length / this.pageSize));
@@ -53,7 +55,7 @@ export class Frontpage implements OnInit {
   }
 
   showall(): void {
-    this.users.getuserlist().subscribe({
+    this.usersService.getuserlist().subscribe({
       next: (data: user[]) => {
         this.data = data.reverse();
         this.cdr.detectChanges();
@@ -78,7 +80,7 @@ export class Frontpage implements OnInit {
       return;
     }
 
-    this.users.deleteUser(item.id).subscribe({
+    this.usersService.deleteUser(item.id).subscribe({
       next: () => {
         this.toastr.success('User deleted successfully!', 'Success');
         this.data = this.data.filter((u) => u.id !== item.id);
