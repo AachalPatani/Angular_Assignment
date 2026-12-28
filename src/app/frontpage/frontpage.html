@@ -18,9 +18,9 @@
         </tr>
       </thead>
       <tbody>
-        @for (item of paginatedUsers; track $index) {
+        @for (item of paginatedUsers(); track $index) {
           <tr>
-            <td>{{ (page - 1) * pageSize + $index + 1 }}</td>
+            <td>{{ (page() - 1) * pageSize + $index + 1 }}</td>
             <td>{{ item.firstName }}</td>
             <td>{{ item.lastName }}</td>
             <td>{{ item.email }}</td>
@@ -48,22 +48,22 @@
 
   <nav class="d-flex justify-content-center mt-3">
     <ul class="pagination">
-      <li class="page-item" [class.disabled]="page === 1">
-        <button type="button" class="page-link" (click)="goToPage(page - 1)">
+      <li class="page-item" [class.disabled]="page() === 1">
+        <button type="button" class="page-link" (click)="goToPage(page() - 1)">
           Previous
         </button>
       </li>
 
-      @for (p of pageNumbers; track p) {
-        <li class="page-item" [class.active]="page === p">
+      @for (p of pageNumbers(); track p) {
+        <li class="page-item" [class.active]="page() === p">
           <button type="button" class="page-link" (click)="goToPage(p)">
             {{ p }}
           </button>
         </li>
       }
 
-      <li class="page-item" [class.disabled]="page === totalPages">
-        <button type="button" class="page-link" (click)="goToPage(page + 1)">
+      <li class="page-item" [class.disabled]="page() === totalPages()">
+        <button type="button" class="page-link" (click)="goToPage(page() + 1)">
           Next
         </button>
       </li>

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -12,13 +12,12 @@ import { Users } from '../service/users';
   templateUrl: './frontpage.html',
 })
 export class Frontpage implements OnInit {
-  data: user[] = [];
-  page = 1;
+  data = signal<user[]>([]);
+  page = signal(1);
   pageSize = 5;
 
   constructor(
     private usersService: Users,
-    private cdr: ChangeDetectorRef,
     private toastr: ToastrService,
     private titleService: Title
   ) {}
@@ -28,37 +27,36 @@ export class Frontpage implements OnInit {
     this.showall();
   }
 
-  //Getters (get ...) act like variables that automatically recalculate whenever data, page, or pageSize changes.
+  // computed() signals automatically recalculate whenever data() or page() changes.
 
-  get totalPages(): number {
-    return Math.max(1, Math.ceil(this.data.length / this.pageSize));
-  }
+  totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.data().length / this.pageSize))
+  );
 
-  get pageNumbers(): number[] {
+  pageNumbers = computed(() => {
     const pages: number[] = [];
-    for (let i = 1; i <= this.totalPages; i++) {
+    for (let i = 1; i <= this.totalPages(); i++) {
       pages.push(i);
     }
     return pages;
-  }
+  });
 
-  get paginatedUsers(): user[] {
-    const start = (this.page - 1) * this.pageSize;
-    return this.data.slice(start, start + this.pageSize);
-  }
+  paginatedUsers = computed(() => {
+    const start = (this.page() - 1) * this.pageSize;
+    return this.data().slice(start, start + this.pageSize);
+  });
 
   goToPage(pageNumber: number): void {
-    if (pageNumber < 1 || pageNumber > this.totalPages) {
+    if (pageNumber < 1 || pageNumber > this.totalPages()) {
       return;
     }
-    this.page = pageNumber;
+    this.page.set(pageNumber);
   }
 
   showall(): void {
     this.usersService.getuserlist().subscribe({
       next: (data: user[]) => {
-        this.data = data.reverse();
-        this.cdr.detectChanges();
+        this.data.set(data.reverse());
       },
       error: (err) => {
         console.error('Failed to load users:', err);
@@ -83,11 +81,10 @@ export class Frontpage implements OnInit {
     this.usersService.deleteUser(item.id).subscribe({
       next: () => {
         this.toastr.success('User deleted successfully!', 'Success');
-        this.data = this.data.filter((u) => u.id !== item.id);
-        if (this.page > this.totalPages) {
-          this.page = this.totalPages;
+        this.data.update((list) => list.filter((u) => u.id !== item.id));
+        if (this.page() > this.totalPages()) {
+          this.page.set(this.totalPages());
         }
-        this.cdr.detectChanges();
       },
       error: () => {
         this.toastr.error('Failed to delete user', 'Error');
