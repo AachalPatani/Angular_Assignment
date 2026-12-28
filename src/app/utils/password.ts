@@ -9,10 +9,11 @@ Example for "hi":
 data becomes Uint8Array [104, 105] */
   const data = encoder.encode(password);
   const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  /**new Uint8Array(hashBuffer): Lets us view those 32 raw bytes as numbers between 0 and 255.
-  (Example start: Uint8Array [143, 67, 67, 70, 100, ...] — 32 numbers total) 
-  Array.from(...): Converts that Uint8Array into a normal JavaScript array number[] so we can use .map() cleanly and get a string array back.*/
+  /**runs SHA-256 to produce 32 hashed bytes.*/
   const hashArray = Array.from(new Uint8Array(hashBuffer));
-  //This line converts the 32 numbers into one readable 64-character hex string
+  //turns those 32 raw bytes into a normal JS number array (0 to 255).
   return hashArray.map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+/**toString(16) converts each byte to hex (e.g. 10 → "a"). 
+padStart(2, '0') ensures every byte is 2 characters ("a" → "0a").
+join('') glues all 32 pairs together into one 64-character hex string. */

@@ -4,6 +4,7 @@ import { USER_ROLE, user } from '../interface/user';
 import { hashPassword } from '../utils/password';
 import { Users } from './users';
 
+//Omit creates a copy of the user type with password removed, guaranteeing we never keep a password in localStorage.
 export type AuthUser = Omit<user, 'password'>;
 
 @Service()
