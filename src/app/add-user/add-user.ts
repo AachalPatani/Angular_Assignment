@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -32,8 +32,8 @@ function passwordMatch(form: AbstractControl) {
   templateUrl: './add-user.html',
 })
 export class AddUser implements OnInit {
-  userId: number | null = null;
-  isEditMode = false;
+  userId = signal<number | null>(null);
+  isEditMode = computed(() => this.userId() !== null);
 
   userForm = new FormGroup(
     {
@@ -70,8 +70,7 @@ export class AddUser implements OnInit {
     private users: Users,
     private auth: Auth,
     private router: Router,
-    private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -79,8 +78,8 @@ export class AddUser implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
-      this.isEditMode = true;
-      this.userId = Number(id);
+      const numericId = Number(id);
+      this.userId.set(numericId);
       this.titleService.setTitle('Edit User');
 
       //clearValidators() removes the required/min/max rules on password & confirmPassword and removes passwordMatch from the form group.
@@ -91,14 +90,13 @@ export class AddUser implements OnInit {
       this.userForm.clearValidators();
       this.userForm.updateValueAndValidity();
 
-      this.users.getUserById(this.userId).subscribe({
+      this.users.getUserById(numericId).subscribe({
         next: (data: user) => {
           this.userForm.patchValue({
             firstName: data.firstName,
             lastName: data.lastName,
             email: data.email,
           });
-          this.cdr.detectChanges();
         },
         error: () => {
           this.toastr.error('Failed to load user details', 'Error');
@@ -121,26 +119,27 @@ export class AddUser implements OnInit {
     const lastName = (this.userForm.value.lastName ?? '').trim();
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
-    const hashedPassword = this.isEditMode ? '' : await hashPassword(password);
+    const hashedPassword = this.isEditMode() ? '' : await hashPassword(password);
 
     this.users.getuserlist().subscribe({
       next: (list: user[]) => {
         for (let u of list) {
           if (
             u.email.toLowerCase() === email.toLowerCase() &&
-            u.id !== this.userId
+            u.id !== this.userId()
           ) {
             this.toastr.error('Email already exists!', 'Duplicate Email');
             return;
           }
         }
 
-        if (this.isEditMode && this.userId !== null) {
+        const currentUserId = this.userId();
+        if (this.isEditMode() && currentUserId !== null) {
           this.users
-            .updateUser(this.userId, { firstName, lastName, email })
+            .updateUser(currentUserId, { firstName, lastName, email })
             .subscribe({
               next: (updatedUser: user) => {
-                if (this.auth.getCurrentUser()?.id === this.userId) {
+                if (this.auth.getCurrentUser()?.id === currentUserId) {
                   this.auth.setCurrentUser(updatedUser);
                 }
                 this.toastr.success('User updated successfully!', 'Success');

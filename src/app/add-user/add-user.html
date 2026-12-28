@@ -3,7 +3,7 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-header bg-light">
-          <h4 class="mb-0">{{ isEditMode ? 'Edit User' : 'Add User' }}</h4>
+          <h4 class="mb-0">{{ isEditMode() ? 'Edit User' : 'Add User' }}</h4>
         </div>
         <div class="card-body">
           <form [formGroup]="userForm" (ngSubmit)="submitForm()" novalidate>
@@ -72,7 +72,7 @@
               }
             </div>
 
-            @if (!isEditMode) {
+            @if (!isEditMode()) {
               <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input
@@ -124,7 +124,7 @@
 
             <div>
               <button type="submit" class="btn btn-primary me-2">
-                {{ isEditMode ? 'Update' : 'Submit' }}
+                {{ isEditMode() ? 'Update' : 'Submit' }}
               </button>
               <button type="button" class="btn btn-secondary" routerLink="/manage-users">
                 Cancel
