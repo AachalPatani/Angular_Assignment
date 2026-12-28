@@ -1,8 +1,9 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { user } from '../interface/user';
+import { Auth } from '../service/auth';
 import { Users } from '../service/users';
 
 @Component({
@@ -18,10 +19,18 @@ export class Frontpage implements OnInit {
 
   constructor(
     private users: Users,
+    private auth: Auth,
+    private router: Router,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService,
     private titleService: Title
   ) {}
+
+  logout(): void {
+    this.auth.logout();
+    this.toastr.info('Logged out successfully', 'Logout');
+    this.router.navigate(['/login']);
+  }
 
   ngOnInit(): void {
     this.titleService.setTitle('Manage Users');

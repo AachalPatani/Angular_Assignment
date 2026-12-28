@@ -10,7 +10,9 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { USER_ROLE, user } from '../interface/user';
+import { Auth } from '../service/auth';
 import { Users } from '../service/users';
+import { hashPassword } from '../utils/password';
 
 function passwordMatch(form: AbstractControl) {
   const password = form.get('password')?.value;
@@ -66,6 +68,7 @@ export class AddUser implements OnInit {
     private toastr: ToastrService,
     private titleService: Title,
     private users: Users,
+    private auth: Auth,
     private router: Router,
     private route: ActivatedRoute,
     private cdr: ChangeDetectorRef
@@ -99,7 +102,7 @@ export class AddUser implements OnInit {
         },
         error: () => {
           this.toastr.error('Failed to load user details', 'Error');
-          this.router.navigate(['/']);
+          this.router.navigate(['/manage-users']);
         },
       });
     } else {
@@ -107,7 +110,7 @@ export class AddUser implements OnInit {
     }
   }
 
-  submitForm(): void {
+  async submitForm(): Promise<void> {
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       this.toastr.error('Please enter valid details', 'Validation Error');
@@ -118,6 +121,7 @@ export class AddUser implements OnInit {
     const lastName = (this.userForm.value.lastName ?? '').trim();
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
+    const hashedPassword = this.isEditMode ? '' : await hashPassword(password);
 
     this.users.getuserlist().subscribe({
       next: (list: user[]) => {
@@ -135,9 +139,12 @@ export class AddUser implements OnInit {
           this.users
             .updateUser(this.userId, { firstName, lastName, email })
             .subscribe({
-              next: () => {
+              next: (updatedUser: user) => {
+                if (this.auth.getCurrentUser()?.id === this.userId) {
+                  this.auth.setCurrentUser(updatedUser);
+                }
                 this.toastr.success('User updated successfully!', 'Success');
-                this.router.navigate(['/']);
+                this.router.navigate(['/manage-users']);
               },
               error: () => {
                 this.toastr.error('Failed to update user', 'Error');
@@ -148,7 +155,7 @@ export class AddUser implements OnInit {
             firstName,
             lastName,
             email,
-            password,
+            password: hashedPassword,
             role: USER_ROLE.USER,
             createdAt: new Date(),
           };
@@ -156,7 +163,7 @@ export class AddUser implements OnInit {
           this.users.saveuser(userdata).subscribe({
             next: () => {
               this.toastr.success('User added successfully!', 'Success');
-              this.router.navigate(['/']);
+              this.router.navigate(['/manage-users']);
             },
             error: () => {
               this.toastr.error('Failed to save user', 'Error');
