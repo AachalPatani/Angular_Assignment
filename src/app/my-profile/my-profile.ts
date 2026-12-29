@@ -57,6 +57,7 @@ export class MyProfile implements OnInit {
   ngOnInit(): void {
     this.titleService.setTitle('My Profile');
 
+    // Guard against missing/invalid session data before fetching profile.
     const currentUser = this.auth.getCurrentUser();
     if (!currentUser || currentUser.id === undefined) {
       this.auth.logout();
@@ -67,6 +68,7 @@ export class MyProfile implements OnInit {
     this.currentUserId = currentUser.id;
     this.isAdmin.set(this.auth.isAdmin());
 
+    // Fetch latest profile details; password stays blank because stored hashes are one-way.
     this.users.getUserById(this.currentUserId).subscribe({
       next: (data: user) => {
         this.profileForm.patchValue({
@@ -100,6 +102,7 @@ export class MyProfile implements OnInit {
     this.isSubmitting.set(true);
     try {
       const list = await firstValueFrom(this.users.getuserlist());
+      // Ensure email is unique across other users (exclude the current user's own ID).
       const duplicateEmail = list.some(
         (u) =>
           u.email.toLowerCase() === email.toLowerCase() &&
@@ -111,6 +114,7 @@ export class MyProfile implements OnInit {
         return;
       }
 
+      // Hash the new/entered password before saving it to db.json.
       const hashedPassword = await hashPassword(password);
       const updatedUser = await firstValueFrom(
         this.users.updateUser(this.currentUserId, {
@@ -121,6 +125,7 @@ export class MyProfile implements OnInit {
         })
       );
 
+      // Keep localStorage session in sync with the updated name/email.
       this.auth.setCurrentUser(updatedUser);
       this.profileForm.controls.password.reset('');
       this.toastr.success('Profile updated successfully!', 'Success');

@@ -18,6 +18,7 @@ import { Auth } from '../service/auth';
   templateUrl: './login.html',
 })
 export class Login implements OnInit {
+  // Tracks submit state to disable the button and prevent duplicate login requests.
   isSubmitting = signal(false);
 
   loginForm = new FormGroup({
@@ -35,6 +36,7 @@ export class Login implements OnInit {
   ngOnInit(): void {
     this.titleService.setTitle('Login');
 
+    // Redirect already-logged-in users straight to their home page.
     if (this.auth.isLoggedIn()) {
       const target = this.auth.isAdmin() ? '/manage-users' : '/my-profile';
       this.router.navigate([target]);
@@ -62,6 +64,7 @@ export class Login implements OnInit {
 
       this.toastr.success(`Welcome, ${loggedInUser.firstName}!`, 'Login Successful');
 
+      // Route Admin (1) to Manage Users and regular User (2) to My Profile.
       if (loggedInUser.role === USER_ROLE.ADMIN) {
         this.router.navigate(['/manage-users']);
       } else {
@@ -70,6 +73,7 @@ export class Login implements OnInit {
     } catch {
       this.toastr.error('Unable to login. Is JSON Server running?', 'Error');
     } finally {
+      // Always re-enable the Login button after the request finishes.
       this.isSubmitting.set(false);
     }
   }

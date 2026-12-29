@@ -26,6 +26,7 @@ export class Frontpage implements OnInit {
     private titleService: Title
   ) {}
 
+  // Clears the session and redirects the user back to the Login page.
   logout(): void {
     this.auth.logout();
     this.toastr.info('Logged out successfully', 'Logout');

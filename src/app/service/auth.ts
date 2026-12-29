@@ -34,6 +34,7 @@ async function hamesha Promise return karta hai */
     return this.setCurrentUser(matchedUser);
   }
 
+  // Stores user details (without password) in localStorage to persist the login session.
   setCurrentUser(userData: user | AuthUser): AuthUser {
     const safeUser: AuthUser = {
       id: userData.id,
@@ -47,6 +48,7 @@ async function hamesha Promise return karta hai */
     return safeUser;
   }
 
+  // Reads the saved session from localStorage; clears it if the JSON is corrupted.
   getCurrentUser(): AuthUser | null {
     const stored = localStorage.getItem(this.storageKey);
     if (!stored) {
@@ -65,10 +67,12 @@ async function hamesha Promise return karta hai */
     return this.getCurrentUser() !== null;
   }
 
+  // Checks whether the currently logged-in user has the Admin role (1).
   isAdmin(): boolean {
     return this.getCurrentUser()?.role === USER_ROLE.ADMIN;
   }
 
+  // Clears the saved session from localStorage.
   logout(): void {
     localStorage.removeItem(this.storageKey);
   }

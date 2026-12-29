@@ -119,6 +119,7 @@ export class AddUser implements OnInit {
     const lastName = (this.userForm.value.lastName ?? '').trim();
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
+    // Hash password only when creating a new user (edit mode leaves password unchanged).
     const hashedPassword = this.isEditMode() ? '' : await hashPassword(password);
 
     this.users.getuserlist().subscribe({
@@ -139,6 +140,7 @@ export class AddUser implements OnInit {
             .updateUser(currentUserId, { firstName, lastName, email })
             .subscribe({
               next: (updatedUser: user) => {
+                // Keep localStorage in sync if the admin edited their own account.
                 if (this.auth.getCurrentUser()?.id === currentUserId) {
                   this.auth.setCurrentUser(updatedUser);
                 }
@@ -155,7 +157,7 @@ export class AddUser implements OnInit {
             lastName,
             email,
             password: hashedPassword,
-            role: USER_ROLE.USER,
+            role: USER_ROLE.USER, // New users added from Manage Users default to regular User (2).
             createdAt: new Date(),
           };
 
