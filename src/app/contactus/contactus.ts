@@ -8,13 +8,16 @@ import { FormsModule, NgForm } from '@angular/forms';
   templateUrl: './contactus.html',
 })
 export class Contactus {
+  // Template-driven form model properties
   name = '';
   email = '';
   query = '';
   isConfirmed = true;
+  // Tracks submission state and success alert visibility
   submitted = false;
   contactSuccess = false;
 
+  // Validate form on submit and show success message only when valid
   onSubmit(form: NgForm) {
     this.submitted = true;
 

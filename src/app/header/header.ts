@@ -9,5 +9,6 @@ import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
   templateUrl: './header.html',
 })
 export class Header {
+  // Controls the collapsed state of the responsive mobile navbar menu
   isMenuCollapsed = true;
 }

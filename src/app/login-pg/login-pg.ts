@@ -9,11 +9,14 @@ import { RouterLink } from '@angular/router';
   templateUrl: './login-pg.html',
 })
 export class LoginPg {
+  // Template-driven form model properties
   email = '';
   password = '';
+  // Tracks submission state and success alert visibility
   submitted = false;
   loginSuccess = false;
 
+  // Validate form on submit and show success message only when valid
   onSubmit(form: NgForm) {
     this.submitted = true;
 

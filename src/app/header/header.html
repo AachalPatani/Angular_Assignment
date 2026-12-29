@@ -1,9 +1,11 @@
+<!-- Responsive Bootstrap navbar with active route highlighting -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
   <div class="container">
     <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" routerLink="/">
       <img src="logo.png" alt="Logo" height="28" class="rounded" />
       <span>Assignment 2</span>
     </a>
+    <!-- Hamburger button to toggle the menu on smaller screens -->
     <button
       class="navbar-toggler"
       type="button"
@@ -14,6 +16,7 @@
     >
       <span class="navbar-toggler-icon"></span>
     </button>
+    <!-- Collapsible navigation links; closes automatically when a link is clicked -->
     <div class="collapse navbar-collapse" id="navbarNav" [ngbCollapse]="isMenuCollapsed">
       <ul class="navbar-nav ms-auto gap-lg-1 mt-2 mt-lg-0">
         <li class="nav-item">
