@@ -1,7 +1,6 @@
 <div class="container my-4">
-  <button type="button" class="btn btn-primary mb-3" (click)="getdata()">Click to see data</button>
-
-  @if (datas) {
+ 
+  @if (datas()) {
     <div class="table-responsive">
       <table class="table table-bordered table-striped table-hover">
         <thead class="table-primary">
@@ -17,7 +16,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (data of datas; track data.id) {
+          @for (data of datas(); track data.id) {
             <tr>
               <td>{{ data.id }}</td>
               <td>{{ data.name }}</td>
