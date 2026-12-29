@@ -1,3 +1,4 @@
+<!-- Shared form card used for both Add User and Edit User -->
 <div class="container mt-4">
   <div class="row justify-content-center">
     <div class="col-md-6">
@@ -6,7 +7,9 @@
           <h4 class="mb-0">{{ isEditMode ? 'Edit User' : 'Add User' }}</h4>
         </div>
         <div class="card-body">
+          <!-- novalidate disables native browser tooltips so custom Angular error messages show -->
           <form [formGroup]="userForm" (ngSubmit)="submitForm()" novalidate>
+            <!-- First Name field -->
             <div class="mb-3">
               <label for="firstName" class="form-label">First Name</label>
               <input
@@ -30,6 +33,7 @@
               }
             </div>
 
+            <!-- Last Name field -->
             <div class="mb-3">
               <label for="lastName" class="form-label">Last Name</label>
               <input
@@ -53,6 +57,7 @@
               }
             </div>
 
+            <!-- Email field -->
             <div class="mb-3">
               <label for="email" class="form-label">Email</label>
               <input
@@ -72,6 +77,7 @@
               }
             </div>
 
+            <!-- Password fields are shown only when adding a new user -->
             @if (!isEditMode) {
               <div class="mb-3">
                 <label for="password" class="form-label">Password</label>

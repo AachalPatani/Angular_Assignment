@@ -12,10 +12,12 @@ import { ToastrService } from 'ngx-toastr';
 import { user } from '../interface/user';
 import { Users } from '../service/users';
 
+// Group-level validator ensuring password and confirmPassword match
 function passwordMatch(form: AbstractControl) {
   const password = form.get('password')?.value;
   const confirmPassword = form.get('confirmPassword')?.value;
 
+  // Skip mismatch check until both fields have values (required handles empty fields)
   if (!password || !confirmPassword) {
     return null;
   }
@@ -23,6 +25,7 @@ function passwordMatch(form: AbstractControl) {
   return password === confirmPassword ? null : { passwordMismatch: true };
 }
 
+// Single component shared between Add User (/add-user) and Edit User (/edit-user/:id)
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-add-user',
@@ -33,6 +36,7 @@ export class AddUser implements OnInit {
   userId: number | null = null;
   isEditMode = false;
 
+  // Reactive form with field-level validators and cross-field password match check
   userForm = new FormGroup(
     {
       firstName: new FormControl('', [
@@ -71,7 +75,7 @@ export class AddUser implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    //Reads :id from the URL (null on /add-user, "4" on /edit-user/4).
+    // Reads :id from the URL (null on /add-user, "4" on /edit-user/4)
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -79,7 +83,7 @@ export class AddUser implements OnInit {
       this.userId = Number(id);
       this.titleService.setTitle('Edit User');
 
-      //clearValidators() removes the required/min/max rules on password & confirmPassword and removes passwordMatch from the form group.
+      // In Edit mode, password fields are hidden, so remove their validators and group validator
       this.userForm.controls.password.clearValidators();
       this.userForm.controls.confirmPassword.clearValidators();
       this.userForm.controls.password.updateValueAndValidity();
@@ -87,6 +91,7 @@ export class AddUser implements OnInit {
       this.userForm.clearValidators();
       this.userForm.updateValueAndValidity();
 
+      // Fetch existing user data and prefill the form fields
       this.usersService.getUserById(this.userId).subscribe({
         next: (data: user) => {
           this.userForm.patchValue({
@@ -106,6 +111,7 @@ export class AddUser implements OnInit {
   }
 
   submitForm(): void {
+    // Mark all fields touched so validation errors become visible
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       this.toastr.error('Please enter valid details', 'Validation Error');
@@ -117,9 +123,11 @@ export class AddUser implements OnInit {
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
 
+    // Check existing users to prevent duplicate email addresses
     this.usersService.getuserlist().subscribe({
       next: (list: user[]) => {
         for (let u of list) {
+          // Ignore the current user's own email when editing
           if (
             u.email.toLowerCase() === email.toLowerCase() &&
             u.id !== this.userId
@@ -130,6 +138,7 @@ export class AddUser implements OnInit {
         }
 
         if (this.isEditMode && this.userId !== null) {
+          // Update existing user via PATCH (keeps existing password unchanged)
           this.usersService
             .updateUser(this.userId, { firstName, lastName, email })
             .subscribe({
@@ -142,6 +151,7 @@ export class AddUser implements OnInit {
               },
             });
         } else {
+          // Create new user via POST
           const userdata: user = {
             firstName,
             lastName,

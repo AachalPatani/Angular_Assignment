@@ -1,4 +1,5 @@
 <div class="container mt-4">
+  <!-- Header row with page title and Add User button -->
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="mb-0">Manage Users</h2>
     <button type="button" class="btn btn-success" routerLink="/add-user">
@@ -6,6 +7,7 @@
     </button>
   </div>
 
+  <!-- Paginated users grid -->
   <div class="table-responsive">
     <table class="table table-bordered table-striped align-middle bg-white">
       <thead class="table-light">
@@ -20,6 +22,7 @@
       <tbody>
         @for (item of paginatedUsers(); track $index) {
           <tr>
+            <!-- Continuous serial number across pages -->
             <td>{{ (page() - 1) * pageSize + $index + 1 }}</td>
             <td>{{ item.firstName }}</td>
             <td>{{ item.lastName }}</td>
@@ -46,6 +49,7 @@
     </table>
   </div>
 
+  <!-- Pagination controls (5 users per page) -->
   <nav class="d-flex justify-content-center mt-3">
     <ul class="pagination">
       <li class="page-item" [class.disabled]="page() === 1">
