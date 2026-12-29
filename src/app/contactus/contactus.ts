@@ -9,8 +9,8 @@ import { FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Valid
   templateUrl: './contactus.html',
 })
 export class Contactus {
-
-   contactForm = new FormGroup({
+  // Reactive (model-driven) form with validation rules
+  contactForm = new FormGroup({
 
     name: new FormControl('', [
       Validators.required,
@@ -29,6 +29,7 @@ export class Contactus {
 
   });
 
+  // Handle form submission when all fields pass validation
   submitForm() {
     if (this.contactForm.valid) {
       console.log('Contact Form Data:', this.contactForm.value);

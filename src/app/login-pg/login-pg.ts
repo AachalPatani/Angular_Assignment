@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './login-pg.html',
 })
 export class LoginPg {
+  // Reactive (model-driven) form requiring a valid email and password
   loginForm = new FormGroup({
 
     email: new FormControl('', [
@@ -28,6 +29,7 @@ export class LoginPg {
     return this.loginForm.controls;
   }
 
+  // Handle login submission when form is valid
   submitForm() {
 
     if (this.loginForm.valid) {

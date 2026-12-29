@@ -1,5 +1,6 @@
 <div class="container my-4">
  
+  <!-- Render table once API data is loaded into the datas signal -->
   @if (datas()) {
     <div class="table-responsive">
       <table class="table table-bordered table-striped table-hover">
@@ -16,12 +17,14 @@
           </tr>
         </thead>
         <tbody>
+          <!-- Iterate through users, tracking each row by its unique id -->
           @for (data of datas(); track data.id) {
             <tr>
               <td>{{ data.id }}</td>
               <td>{{ data.name }}</td>
               <td>{{ data.username }}</td>
               <td>{{ data.email }}</td>
+              <!-- Full address including suite, street, city, zipcode, and geo coordinates -->
               <td>
                 {{ data.address.suite }}, {{ data.address.street }},<br />
                 {{ data.address.city }} - {{ data.address.zipcode }}<br />

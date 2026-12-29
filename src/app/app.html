@@ -12,9 +12,11 @@ Validation to implement: All fields are required, email must be valid, Minimum 2
 Add a new menu item in the menu: Users. Clicking on it, display a list of users in grid using API:  http://jsonplaceholder.typicode.com/users-->
 
 
+<!-- Main full-height flex layout: header at top, routed page fills space, footer at bottom -->
 <div class="d-flex flex-column min-vh-100">
   <app-header></app-header>
   <main class="flex-grow-1">
+    <!-- Active page component is rendered here based on current route -->
     <router-outlet></router-outlet>
   </main>
   <app-footer></app-footer>

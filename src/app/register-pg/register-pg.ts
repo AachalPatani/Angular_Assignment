@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './register-pg.html',
 })
 export class RegisterPg {
+  // Reactive (model-driven) form with field rules and group-level password match validator
   registerForm = new FormGroup({
 
     firstName: new FormControl('', [
