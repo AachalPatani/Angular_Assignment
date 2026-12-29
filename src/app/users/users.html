@@ -22,7 +22,13 @@
               <td>{{ data.name }}</td>
               <td>{{ data.username }}</td>
               <td>{{ data.email }}</td>
-              <td>{{ data.address.city }}</td>
+              <td>
+                {{ data.address.suite }}, {{ data.address.street }},<br />
+                {{ data.address.city }} - {{ data.address.zipcode }}<br />
+                <small class="text-muted">
+                  Lat: {{ data.address.geo.lat }}, Lng: {{ data.address.geo.lng }}
+                </small>
+              </td>
               <td>{{ data.phone }}</td>
               <td>{{ data.website }}</td>
               <td>{{ data.company.name }}</td>
