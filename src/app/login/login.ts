@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -18,7 +18,7 @@ import { Auth } from '../service/auth';
   templateUrl: './login.html',
 })
 export class Login implements OnInit {
-  isSubmitting = false;
+  isSubmitting = signal(false);
 
   loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -29,8 +29,7 @@ export class Login implements OnInit {
     private auth: Auth,
     private router: Router,
     private toastr: ToastrService,
-    private titleService: Title,
-    private cdr: ChangeDetectorRef
+    private titleService: Title
   ) {}
 
   ngOnInit(): void {
@@ -52,7 +51,7 @@ export class Login implements OnInit {
     const email = (this.loginForm.value.email ?? '').trim();
     const password = this.loginForm.value.password ?? '';
 
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
     try {
       const loggedInUser = await this.auth.login(email, password);
 
@@ -71,8 +70,7 @@ export class Login implements OnInit {
     } catch {
       this.toastr.error('Unable to login. Is JSON Server running?', 'Error');
     } finally {
-      this.isSubmitting = false;
-      this.cdr.detectChanges();
+      this.isSubmitting.set(false);
     }
   }
 }

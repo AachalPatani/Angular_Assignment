@@ -4,13 +4,17 @@ import { USER_ROLE, user } from '../interface/user';
 import { hashPassword } from '../utils/password';
 import { Users } from './users';
 
-//Omit creates a copy of the user type with password removed, guaranteeing we never keep a password in localStorage.
+//Omit (typescript utility) creates a copy of the user type with password removed, guaranteeing we never keep a password in localStorage.
 export type AuthUser = Omit<user, 'password'>;
 
 @Service()
 export class Auth {
   private readonly storageKey = 'loggedInUser';
   private users = inject(Users);
+
+  /**Yahan async ka matlab hai ki login() ek asynchronous function hai.
+Is function mein hum password hashing aur users ki list fetch kar rahe hain. In operations mein time lag sakta hai.
+async function hamesha Promise return karta hai */
 
   async login(email: string, password: string): Promise<AuthUser | null> {
     const hashedPassword = await hashPassword(password);

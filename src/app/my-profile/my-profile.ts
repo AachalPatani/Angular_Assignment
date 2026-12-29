@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -22,8 +22,8 @@ import { hashPassword } from '../utils/password';
 })
 export class MyProfile implements OnInit {
   currentUserId: number | null = null;
-  isAdmin = false;
-  isSubmitting = false;
+  isAdmin = signal(false);
+  isSubmitting = signal(false);
 
   profileForm = new FormGroup({
     firstName: new FormControl('', [
@@ -51,8 +51,7 @@ export class MyProfile implements OnInit {
     private users: Users,
     private router: Router,
     private toastr: ToastrService,
-    private titleService: Title,
-    private cdr: ChangeDetectorRef
+    private titleService: Title
   ) {}
 
   ngOnInit(): void {
@@ -66,7 +65,7 @@ export class MyProfile implements OnInit {
     }
 
     this.currentUserId = currentUser.id;
-    this.isAdmin = this.auth.isAdmin();
+    this.isAdmin.set(this.auth.isAdmin());
 
     this.users.getUserById(this.currentUserId).subscribe({
       next: (data: user) => {
@@ -75,7 +74,6 @@ export class MyProfile implements OnInit {
           lastName: data.lastName,
           email: data.email,
         });
-        this.cdr.detectChanges();
       },
       error: () => {
         this.toastr.error('Failed to load profile details', 'Error');
@@ -99,7 +97,7 @@ export class MyProfile implements OnInit {
     const email = (this.profileForm.value.email ?? '').trim();
     const password = this.profileForm.value.password ?? '';
 
-    this.isSubmitting = true;
+    this.isSubmitting.set(true);
     try {
       const list = await firstValueFrom(this.users.getuserlist());
       const duplicateEmail = list.some(
@@ -125,13 +123,11 @@ export class MyProfile implements OnInit {
 
       this.auth.setCurrentUser(updatedUser);
       this.profileForm.controls.password.reset('');
-      this.profileForm.markAsPristine();
       this.toastr.success('Profile updated successfully!', 'Success');
     } catch {
       this.toastr.error('Failed to update profile', 'Error');
     } finally {
-      this.isSubmitting = false;
-      this.cdr.detectChanges();
+      this.isSubmitting.set(false);
     }
   }
 
