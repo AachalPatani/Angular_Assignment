@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -67,8 +67,7 @@ export class AddUser implements OnInit {
     private titleService: Title,
     private usersService: Users,
     private router: Router,
-    private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -95,7 +94,6 @@ export class AddUser implements OnInit {
             lastName: data.lastName,
             email: data.email,
           });
-          this.cdr.detectChanges();
         },
         error: () => {
           this.toastr.error('Failed to load user details', 'Error');
