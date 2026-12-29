@@ -1,19 +1,26 @@
-<form>
+<form novalidate>
   <label for="meters" class="form-label fw-medium">Enter value in meters</label>
   <div class="input-group">
     <input
       type="number"
       class="form-control"
+      [class.is-invalid]="meters !== null && meters < 0"
       id="meters"
       name="meters"
+      min="0"
       placeholder="e.g. 2.5"
       [(ngModel)]="meters"
     />
     <span class="input-group-text">m</span>
   </div>
+  <!-- Show validation error if a negative length is entered -->
+  @if (meters !== null && meters < 0) {
+    <div class="invalid-feedback d-block">Please enter a non-negative value in meters.</div>
+  }
 </form>
 
-@if (meters !== null) {
+<!-- Only display conversion result for valid non-negative values using custom pipe -->
+@if (meters !== null && meters >= 0) {
   <div class="alert alert-primary mt-3 mb-0">
     <h5 class="mb-0">{{ meters }} m = {{ meters | metersToCm }} cm</h5>
   </div>

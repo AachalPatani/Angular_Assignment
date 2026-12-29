@@ -1,4 +1,4 @@
-<form>
+<form novalidate>
   <div class="row g-2 mb-3">
     <div class="col-6">
       <label for="num1" class="form-label fw-medium">Number 1</label>
@@ -9,6 +9,7 @@
         name="num1"
         placeholder="Enter number 1"
         [(ngModel)]="num1"
+        (input)="errorMsg = null"
       />
     </div>
     <div class="col-6">
@@ -20,6 +21,7 @@
         name="num2"
         placeholder="Enter number 2"
         [(ngModel)]="num2"
+        (input)="errorMsg = null"
       />
     </div>
   </div>

@@ -1,15 +1,21 @@
-<form (ngSubmit)="onSubmit()">
+<form (ngSubmit)="onSubmit()" novalidate>
   <div class="mb-3">
     <label for="age" class="form-label fw-medium">Enter your age</label>
     <input
       type="number"
       class="form-control"
+      [class.is-invalid]="errorMsg"
       id="age"
       name="age"
       min="0"
+      max="120"
       placeholder="e.g. 21"
       [(ngModel)]="age"
+      (input)="errorMsg = null"
     />
+    @if (errorMsg) {
+      <div class="invalid-feedback d-block">{{ errorMsg }}</div>
+    }
   </div>
   <button type="submit" class="btn btn-primary">Check Eligibility</button>
 </form>
