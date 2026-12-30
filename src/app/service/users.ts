@@ -15,7 +15,7 @@ export class Users {
   }
 
   // Fetch a single user by id (used to prefill the Edit User form)
-  getUserById(id: number): Observable<user> {
+  getUserById(id: number | string): Observable<user> {
     return this.http.get<user>(`${this.url}/${id}`);
   }
 
@@ -25,12 +25,12 @@ export class Users {
   }
 
   // Partially update an existing user record by id
-  updateUser(id: number, userdata: Partial<user>): Observable<user> {
+  updateUser(id: number | string, userdata: Partial<user>): Observable<user> {
     return this.http.patch<user>(`${this.url}/${id}`, userdata);
   }
 
   // Delete a user record by id
-  deleteUser(id: number): Observable<void> {
+  deleteUser(id: number | string): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
 }

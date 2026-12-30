@@ -33,7 +33,8 @@ function passwordMatch(form: AbstractControl) {
   templateUrl: './add-user.html',
 })
 export class AddUser implements OnInit {
-  userId: number | null = null;
+  // Keep ID as string so both numeric ("14") and alphanumeric ("vLf5wT2WDzs") JSON Server IDs work
+  userId: string | null = null;
   isEditMode = false;
 
   // Reactive form with field-level validators and cross-field password match check
@@ -51,7 +52,12 @@ export class AddUser implements OnInit {
         Validators.maxLength(15),
         Validators.pattern(/^[A-Za-z]+$/),
       ]),
-      email: new FormControl('', [Validators.required, Validators.email]),
+      // Pattern requires a full domain with extension (e.g. .com), since Validators.email alone allows "a@gmail"
+      email: new FormControl('', [
+        Validators.required,
+        Validators.email,
+        Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
+      ]),
       password: new FormControl('', [
         Validators.required,
         Validators.minLength(6),
@@ -80,7 +86,7 @@ export class AddUser implements OnInit {
 
     if (id) {
       this.isEditMode = true;
-      this.userId = Number(id);
+      this.userId = id;
       this.titleService.setTitle('Edit User');
 
       // In Edit mode, password fields are hidden, so remove their validators and group validator
@@ -127,10 +133,10 @@ export class AddUser implements OnInit {
     this.usersService.getuserlist().subscribe({
       next: (list: user[]) => {
         for (let u of list) {
-          // Ignore the current user's own email when editing
+          // Compare as strings so "14" and 14 match, and ignore the current user's own email when editing
           if (
             u.email.toLowerCase() === email.toLowerCase() &&
-            u.id !== this.userId
+            String(u.id) !== String(this.userId)
           ) {
             this.toastr.error('Email already exists!', 'Duplicate Email');
             return;
@@ -151,8 +157,15 @@ export class AddUser implements OnInit {
               },
             });
         } else {
-          // Create new user via POST
+          // Generate next sequential numeric ID (skips non-numeric IDs like "vLf5wT2WDzs")
+          const maxId = list.reduce((max, u) => {
+            const num = Number(u.id);
+            return Number.isFinite(num) && num > max ? num : max;
+          }, 0);
+
+          // Create new user via POST with a clean numeric ID (JSON Server v1 stores it as string or number)
           const userdata: user = {
+            id: String(maxId + 1),
             firstName,
             lastName,
             email,

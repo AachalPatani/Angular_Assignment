@@ -89,7 +89,9 @@ export class Frontpage implements OnInit {
     this.usersService.deleteUser(item.id).subscribe({
       next: () => {
         this.toastr.success('User deleted successfully!', 'Success');
-        this.data.update((list) => list.filter((u) => u.id !== item.id));
+        this.data.update((list) =>
+          list.filter((u) => String(u.id) !== String(item.id))
+        );
         // Move back a page if deleting the last item left the current page empty
         if (this.page() > this.totalPages()) {
           this.page.set(this.totalPages());
