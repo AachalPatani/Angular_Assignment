@@ -83,8 +83,8 @@
                 <div class="text-danger small mt-1">
                   @if (profileForm.controls.email.errors['required']) {
                     Email is required.
-                  } @else if (profileForm.controls.email.errors['email']) {
-                    Please enter a valid email address.
+                  } @else if (profileForm.controls.email.errors['email'] || profileForm.controls.email.errors['pattern']) {
+                    Please enter a valid email address (e.g. name@gmail.com).
                   }
                 </div>
               }

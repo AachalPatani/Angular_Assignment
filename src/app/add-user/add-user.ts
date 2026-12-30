@@ -32,7 +32,8 @@ function passwordMatch(form: AbstractControl) {
   templateUrl: './add-user.html',
 })
 export class AddUser implements OnInit {
-  userId = signal<number | null>(null);
+  // Keep ID as string so both numeric ("14") and alphanumeric ("vLf5wT2WDzs") JSON Server IDs work.
+  userId = signal<string | null>(null);
   isEditMode = computed(() => this.userId() !== null);
 
   userForm = new FormGroup(
@@ -49,7 +50,12 @@ export class AddUser implements OnInit {
         Validators.maxLength(15),
         Validators.pattern(/^[A-Za-z]+$/),
       ]),
-      email: new FormControl('', [Validators.required, Validators.email]),
+      // Pattern requires a full domain with extension (e.g. .com), since Validators.email alone allows "a@gmail".
+      email: new FormControl('', [
+        Validators.required,
+        Validators.email,
+        Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
+      ]),
       password: new FormControl('', [
         Validators.required,
         Validators.minLength(6),
@@ -78,8 +84,7 @@ export class AddUser implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
-      const numericId = Number(id);
-      this.userId.set(numericId);
+      this.userId.set(id);
       this.titleService.setTitle('Edit User');
 
       //clearValidators() removes the required/min/max rules on password & confirmPassword and removes passwordMatch from the form group.
@@ -90,7 +95,7 @@ export class AddUser implements OnInit {
       this.userForm.clearValidators();
       this.userForm.updateValueAndValidity();
 
-      this.users.getUserById(numericId).subscribe({
+      this.users.getUserById(id).subscribe({
         next: (data: user) => {
           this.userForm.patchValue({
             firstName: data.firstName,
@@ -125,9 +130,10 @@ export class AddUser implements OnInit {
     this.users.getuserlist().subscribe({
       next: (list: user[]) => {
         for (let u of list) {
+          // Compare as strings so "14" and 14 match, and ignore the current user's own email when editing.
           if (
             u.email.toLowerCase() === email.toLowerCase() &&
-            u.id !== this.userId()
+            String(u.id) !== String(this.userId())
           ) {
             this.toastr.error('Email already exists!', 'Duplicate Email');
             return;
@@ -141,7 +147,7 @@ export class AddUser implements OnInit {
             .subscribe({
               next: (updatedUser: user) => {
                 // Keep localStorage in sync if the admin edited their own account.
-                if (this.auth.getCurrentUser()?.id === currentUserId) {
+                if (String(this.auth.getCurrentUser()?.id) === String(currentUserId)) {
                   this.auth.setCurrentUser(updatedUser);
                 }
                 this.toastr.success('User updated successfully!', 'Success');
@@ -152,7 +158,14 @@ export class AddUser implements OnInit {
               },
             });
         } else {
+          // Generate next sequential numeric ID (skips non-numeric IDs like "vLf5wT2WDzs").
+          const maxId = list.reduce((max, u) => {
+            const num = Number(u.id);
+            return Number.isFinite(num) && num > max ? num : max;
+          }, 0);
+
           const userdata: user = {
+            id: String(maxId + 1),
             firstName,
             lastName,
             email,

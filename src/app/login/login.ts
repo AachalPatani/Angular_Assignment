@@ -22,7 +22,12 @@ export class Login implements OnInit {
   isSubmitting = signal(false);
 
   loginForm = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email]),
+    // Pattern requires a full domain with extension (e.g. .com), since Validators.email alone allows "a@gmail".
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+      Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
+    ]),
     password: new FormControl('', [Validators.required]),
   });
 

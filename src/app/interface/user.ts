@@ -7,7 +7,7 @@ export const USER_ROLE = {
 export type UserRole = (typeof USER_ROLE)[keyof typeof USER_ROLE];
 
 export interface user {
-  id?: number;
+  id?: number | string;
   firstName: string;
   lastName: string;
   email: string;

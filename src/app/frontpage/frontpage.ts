@@ -91,7 +91,7 @@ export class Frontpage implements OnInit {
     this.users.deleteUser(item.id).subscribe({
       next: () => {
         this.toastr.success('User deleted successfully!', 'Success');
-        this.data = this.data.filter((u) => u.id !== item.id);
+        this.data = this.data.filter((u) => String(u.id) !== String(item.id));
         if (this.page > this.totalPages) {
           this.page = this.totalPages;
         }

@@ -21,7 +21,8 @@ import { decryptPassword, encryptPassword } from '../utils/password';
   templateUrl: './my-profile.html',
 })
 export class MyProfile implements OnInit {
-  currentUserId: number | null = null;
+  // Keep ID as string so both numeric ("14") and alphanumeric ("vLf5wT2WDzs") JSON Server IDs work.
+  currentUserId: string | null = null;
   isAdmin = signal(false);
   isSubmitting = signal(false);
   showPassword = signal(false);
@@ -39,7 +40,12 @@ export class MyProfile implements OnInit {
       Validators.maxLength(15),
       Validators.pattern(/^[A-Za-z]+$/),
     ]),
-    email: new FormControl('', [Validators.required, Validators.email]),
+    // Pattern requires a full domain with extension (e.g. .com), since Validators.email alone allows "a@gmail".
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+      Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
+    ]),
     password: new FormControl('', [
       Validators.required,
       Validators.minLength(6),
@@ -66,7 +72,7 @@ export class MyProfile implements OnInit {
       return;
     }
 
-    this.currentUserId = currentUser.id;
+    this.currentUserId = String(currentUser.id);
     this.isAdmin.set(this.auth.isAdmin());
 
     // Fetch latest profile details and decrypt the stored AES password to pre-fill the form.
@@ -104,11 +110,11 @@ export class MyProfile implements OnInit {
     this.isSubmitting.set(true);
     try {
       const list = await firstValueFrom(this.users.getuserlist());
-      // Ensure email is unique across other users (exclude the current user's own ID).
+      // Ensure email is unique across other users (compare as strings so "14" and 14 match).
       const duplicateEmail = list.some(
         (u) =>
           u.email.toLowerCase() === email.toLowerCase() &&
-          u.id !== this.currentUserId
+          String(u.id) !== String(this.currentUserId)
       );
 
       if (duplicateEmail) {
