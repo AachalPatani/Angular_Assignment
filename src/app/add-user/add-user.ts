@@ -12,7 +12,7 @@ import { ToastrService } from 'ngx-toastr';
 import { USER_ROLE, user } from '../interface/user';
 import { Auth } from '../service/auth';
 import { Users } from '../service/users';
-import { hashPassword } from '../utils/password';
+import { encryptPassword } from '../utils/password';
 
 function passwordMatch(form: AbstractControl) {
   const password = form.get('password')?.value;
@@ -108,7 +108,7 @@ export class AddUser implements OnInit {
     }
   }
 
-  async submitForm(): Promise<void> {
+  submitForm(): void {
     if (this.userForm.invalid) {
       this.userForm.markAllAsTouched();
       this.toastr.error('Please enter valid details', 'Validation Error');
@@ -119,8 +119,8 @@ export class AddUser implements OnInit {
     const lastName = (this.userForm.value.lastName ?? '').trim();
     const email = (this.userForm.value.email ?? '').trim();
     const password = this.userForm.value.password ?? '';
-    // Hash password only when creating a new user (edit mode leaves password unchanged).
-    const hashedPassword = this.isEditMode() ? '' : await hashPassword(password);
+    // Encrypt password only when creating a new user (edit mode leaves password unchanged).
+    const encryptedPassword = this.isEditMode() ? '' : encryptPassword(password);
 
     this.users.getuserlist().subscribe({
       next: (list: user[]) => {
@@ -156,7 +156,7 @@ export class AddUser implements OnInit {
             firstName,
             lastName,
             email,
-            password: hashedPassword,
+            password: encryptedPassword,
             role: USER_ROLE.USER, // New users added from Manage Users default to regular User (2).
             createdAt: new Date(),
           };

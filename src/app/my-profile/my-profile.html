@@ -92,15 +92,21 @@
 
             <div class="mb-3">
               <label for="password" class="form-label">Password</label>
-              <input
-                id="password"
-                type="password"
-                class="form-control"
-                formControlName="password"
-                placeholder="Enter new or current password"
-              />
-              <div class="form-text">
-                For security, saved passwords are encrypted and not shown.
+              <div class="input-group">
+                <input
+                  id="password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  class="form-control"
+                  formControlName="password"
+                  placeholder="Enter your password"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="togglePasswordVisibility()"
+                >
+                  {{ showPassword() ? 'Hide' : 'Show' }}
+                </button>
               </div>
               @if (profileForm.controls.password.touched && profileForm.controls.password.errors) {
                 <div class="text-danger small mt-1">

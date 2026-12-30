@@ -12,7 +12,7 @@ import { firstValueFrom } from 'rxjs';
 import { user } from '../interface/user';
 import { Auth } from '../service/auth';
 import { Users } from '../service/users';
-import { hashPassword } from '../utils/password';
+import { decryptPassword, encryptPassword } from '../utils/password';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -24,6 +24,7 @@ export class MyProfile implements OnInit {
   currentUserId: number | null = null;
   isAdmin = signal(false);
   isSubmitting = signal(false);
+  showPassword = signal(false);
 
   profileForm = new FormGroup({
     firstName: new FormControl('', [
@@ -68,13 +69,14 @@ export class MyProfile implements OnInit {
     this.currentUserId = currentUser.id;
     this.isAdmin.set(this.auth.isAdmin());
 
-    // Fetch latest profile details; password stays blank because stored hashes are one-way.
+    // Fetch latest profile details and decrypt the stored AES password to pre-fill the form.
     this.users.getUserById(this.currentUserId).subscribe({
       next: (data: user) => {
         this.profileForm.patchValue({
           firstName: data.firstName,
           lastName: data.lastName,
           email: data.email,
+          password: decryptPassword(data.password),
         });
       },
       error: () => {
@@ -114,26 +116,29 @@ export class MyProfile implements OnInit {
         return;
       }
 
-      // Hash the new/entered password before saving it to db.json.
-      const hashedPassword = await hashPassword(password);
+      // Encrypt the password with AES before saving it to db.json.
+      const encryptedPassword = encryptPassword(password);
       const updatedUser = await firstValueFrom(
         this.users.updateUser(this.currentUserId, {
           firstName,
           lastName,
           email,
-          password: hashedPassword,
+          password: encryptedPassword,
         })
       );
 
       // Keep localStorage session in sync with the updated name/email.
       this.auth.setCurrentUser(updatedUser);
-      this.profileForm.controls.password.reset('');
       this.toastr.success('Profile updated successfully!', 'Success');
     } catch {
       this.toastr.error('Failed to update profile', 'Error');
     } finally {
       this.isSubmitting.set(false);
     }
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword.update((visible) => !visible);
   }
 
   logout(): void {

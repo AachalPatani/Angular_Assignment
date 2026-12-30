@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { USER_ROLE, user } from '../interface/user';
-import { hashPassword } from '../utils/password';
+import { decryptPassword } from '../utils/password';
 import { Users } from './users';
 
 //Omit (typescript utility) creates a copy of the user type with password removed, guaranteeing we never keep a password in localStorage.
@@ -13,18 +13,18 @@ export class Auth {
   private users = inject(Users);
 
   /**Yahan async ka matlab hai ki login() ek asynchronous function hai.
-Is function mein hum password hashing aur users ki list fetch kar rahe hain. In operations mein time lag sakta hai.
+Is function mein hum users ki list fetch kar rahe hain. In operations mein time lag sakta hai.
 async function hamesha Promise return karta hai */
 
   async login(email: string, password: string): Promise<AuthUser | null> {
-    const hashedPassword = await hashPassword(password);
     const usersList = await firstValueFrom(this.users.getuserlist());
     const normalizedEmail = email.trim().toLowerCase();
 
+    // AES uses a random salt, so we decrypt the stored password to compare with the entered one.
     const matchedUser = usersList.find(
       (u) =>
         u.email.toLowerCase() === normalizedEmail &&
-        u.password === hashedPassword
+        decryptPassword(u.password) === password
     );
 
     if (!matchedUser) {

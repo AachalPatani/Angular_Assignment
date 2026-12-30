@@ -1,19 +1,15 @@
-export async function hashPassword(password: string): Promise<string> {
-  /**crypto.subtle.digest(...) cannot read JavaScript strings directly — it only understands raw bytes (numbers from 0 to 255).
-TextEncoder is a built-in browser tool that converts text into UTF-8 bytes. */
-  const encoder = new TextEncoder();
-  /**Converts the string into a Uint8Array (an array of byte numbers).
-Example for "hi":
-'h' → ASCII/UTF-8 code 104
-'i' → ASCII/UTF-8 code 105
-data becomes Uint8Array [104, 105] */
-  const data = encoder.encode(password);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  /**runs SHA-256 to produce 32 hashed bytes.*/
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  //turns those 32 raw bytes into a normal JS number array (0 to 255).
-  return hashArray.map((byte) => byte.toString(16).padStart(2, '0')).join('');
+import CryptoJS from 'crypto-js';
+
+// Shared secret key used for AES two-way encryption/decryption (for JSON Server assignment demo).
+const SECRET_KEY = 'assignment5-secret-key';
+
+// Encrypts a plain-text password into an AES ciphertext string before saving to db.json.
+export function encryptPassword(password: string): string {
+  return CryptoJS.AES.encrypt(password, SECRET_KEY).toString();
 }
-/**toString(16) converts each byte to hex (e.g. 10 → "a"). 
-padStart(2, '0') ensures every byte is 2 characters ("a" → "0a").
-join('') glues all 32 pairs together into one 64-character hex string. */
+
+// Decrypts an AES-encrypted password back into plain text (returns '' if decryption fails).
+export function decryptPassword(encryptedPassword: string): string {
+  const bytes = CryptoJS.AES.decrypt(encryptedPassword, SECRET_KEY);
+  return bytes.toString(CryptoJS.enc.Utf8);
+}
